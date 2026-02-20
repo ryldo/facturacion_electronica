@@ -1,0 +1,13 @@
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 30
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 34
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 40
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 45
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 50
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Undefined variable $tipoPrint in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 55
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Undefined variable $tipoPrint in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 61
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Undefined variable $html2pdf in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 67
+[06-Aug-2023 15:52:10 America/Lima] PHP Warning:  Attempt to read property "pdf" on null in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 67
+[06-Aug-2023 15:52:10 America/Lima] PHP Fatal error:  Uncaught Error: Call to a member function SetDisplayMode() on null in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php:67
+Stack trace:
+#0 {main}
+  thrown in /home/techmuti/sistem.apifacturacion.com/vistas/print/nc/index.php on line 67

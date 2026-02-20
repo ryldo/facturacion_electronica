@@ -1,0 +1,542 @@
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[15-Jul-2023 16:34:04 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[15-Jul-2023 16:34:40 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[15-Jul-2023 16:34:41 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[17-Jul-2023 10:02:29 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[17-Jul-2023 10:02:29 America/Lima] PHP Fatal error:  Uncaught PDOException: SQLSTATE[08004] [1040] Too many connections in /home/techmuti/sistem.apifacturacion.com/Conect/Conexion.php:14
+Stack trace:
+#0 /home/techmuti/sistem.apifacturacion.com/Conect/Conexion.php(14): PDO->__construct()
+#1 /home/techmuti/sistem.apifacturacion.com/Modelos/ModeloVentas.php(11): Conect\Conexion::conectar()
+#2 /home/techmuti/sistem.apifacturacion.com/Controladores/ControladorVentas.php(21): Modelos\ModeloVentas::mdlMostrarVentas()
+#3 /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php(32): Controladores\ControladorVentas::ctrMostrarVentas()
+#4 {main}
+  thrown in /home/techmuti/sistem.apifacturacion.com/Conect/Conexion.php on line 14
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[20-Jul-2023 18:44:03 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[20-Jul-2023 18:44:04 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[20-Jul-2023 18:44:49 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[20-Jul-2023 18:44:50 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[01-Aug-2023 14:39:06 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[01-Aug-2023 14:39:11 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[01-Aug-2023 14:39:12 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[01-Aug-2023 14:39:14 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 30
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 35
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 39
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 45
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 49
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 52
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 56
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 3
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 10
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 16
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 22
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 28
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 240
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 283
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 284
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 298
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 302
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 306
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 311
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 316
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 357
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 365
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 380
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 381
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 382
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 383
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 384
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 385
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 386
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $rucdni in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 387
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 449
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 468
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 472
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 476
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 480
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 488
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 492
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 496
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 503
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 508
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceA4.php on line 511
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 108
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 109
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 2
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 5
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 8
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 11
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 34
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $razons_nombre in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 39
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 41
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 43
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemail.php on line 44
+[01-Aug-2023 14:39:30 America/Lima] PHP Warning:  Undefined variable $nombre_comprobante in /home/techmuti/sistem.apifacturacion.com/vistas/print/send.php on line 121
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 33
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 37
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 41
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 47
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 51
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 54
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 58
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 3
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 10
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 16
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 22
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 28
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 34
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 35
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 37
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 245
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 277
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 277
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 291
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 309
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 346
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 354
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 369
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 370
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 371
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 372
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 373
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 374
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 375
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 401
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 405
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 409
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 413
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 421
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 425
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 429
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 441
+[08-Aug-2023 13:58:16 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 444
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Undefined array key "idCo" in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 33
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 37
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 41
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 47
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 51
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 54
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 58
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 3
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 10
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 16
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 22
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 28
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 34
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 35
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 37
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 245
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 277
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 277
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 291
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 309
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 346
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 354
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Undefined variable $TextEnd in /home/techmuti/sistem.apifacturacion.com/Controladores/cantidad_en_letras.php on line 30
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 369
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 370
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 371
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 372
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 373
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 374
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 375
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 401
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 405
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 409
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 413
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 421
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 425
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 429
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 441
+[11-Aug-2023 15:21:51 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/invoiceCotizacionA4.php on line 444
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 114
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 115
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/sendCotizacion.php on line 115
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemailcotizacion.php on line 2
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Undefined variable $background in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemailcotizacion.php on line 26
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemailcotizacion.php on line 35
+[11-Aug-2023 15:21:52 America/Lima] PHP Warning:  Trying to access array offset on value of type bool in /home/techmuti/sistem.apifacturacion.com/vistas/print/templatemailcotizacion.php on line 36
