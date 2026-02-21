@@ -3,43 +3,86 @@
 namespace Controladores;
 
 use Modelos\ModeloReportes;
+use Modelos\ModeloReportes_Mongo;
+use Conect\Conexion;
 use Controladores\ControladorClientes;
 use Controladores\ControladorProveedores;
 
 class ControladorReportes
 {
 
-    public static function ctrSumaFacturas($tabla, $tipoc, $fechaInicial, $fechaFinal, $id_sucursal)
+    public static function ctrSumaFacturas($tabla, $tipoc, $fechaInicial, $fechaFinal, $id_sucursal_sql)
     {
-        
-        if ($tipoc != null) {
-            $where = "WHERE $id_sucursal tipocomp=$tipoc AND (anulado = 'n' AND feestado != 2) AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = [
+                'anulado' => 'n',
+                'feestado' => ['$ne' => '2'],
+                'fecha_emision' => ['$gte' => $fechaInicial, '$lte' => $fechaFinal]
+            ];
+            if ($tipoc != null) $filtros['tipocomp'] = (string)$tipoc;
+            
+            // Extraer ID de sucursal del string SQL "id_sucursal = X AND"
+            if (!empty($id_sucursal_sql)) {
+                preg_match('/\d+/', $id_sucursal_sql, $matches);
+                if (isset($matches[0])) $filtros['id_sucursal'] = (int)$matches[0];
+            }
+
+            return ModeloReportes_Mongo::mdlSumaComprobantes('ventas', $filtros);
         } else {
-            $where = "WHERE $id_sucursal (anulado = 'n' AND feestado != 2) AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            if ($tipoc != null) {
+                $where = "WHERE $id_sucursal_sql tipocomp=$tipoc AND (anulado = 'n' AND feestado != 2) AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            } else {
+                $where = "WHERE $id_sucursal_sql (anulado = 'n' AND feestado != 2) AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            }
+            return ModeloReportes::mdlSumaComprobantes($tabla, $where);
         }
-        $respuesta = ModeloReportes::mdlSumaComprobantes($tabla, $where);
-        return $respuesta;
     }
     public static function ctrSumaCompras($tabla, $tipoc, $fechaInicial, $fechaFinal)
     {
-        if ($tipoc != null) {
-            $where = "WHERE tipocomp=$tipoc AND (anulado = 'n') AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = [
+                'anulado' => 'n',
+                'fecha_emision' => ['$gte' => $fechaInicial, '$lte' => $fechaFinal]
+            ];
+            if ($tipoc != null) $filtros['tipocomp'] = (string)$tipoc;
+            return ModeloReportes_Mongo::mdlSumaComprobantes('compras', $filtros);
         } else {
-            $where = "WHERE (anulado = 'n') AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            if ($tipoc != null) {
+                $where = "WHERE tipocomp=$tipoc AND (anulado = 'n') AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            } else {
+                $where = "WHERE (anulado = 'n') AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            }
+            return ModeloReportes::mdlSumaComprobantes($tabla, $where);
         }
-        $respuesta = ModeloReportes::mdlSumaComprobantes($tabla, $where);
-        return $respuesta;
     }
 
-    public static function ctrSumaNotas($tabla, $tipoc, $fechaInicial,$fechaFinal, $id_sucursal)
+    public static function ctrSumaNotas($tabla, $tipoc, $fechaInicial, $fechaFinal, $id_sucursal_sql)
     {
-        if ($tipoc != null) {
-            $where = "WHERE $id_sucursal tipocomp=$tipoc AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = [
+                'fecha_emision' => ['$gte' => $fechaInicial, '$lte' => $fechaFinal]
+            ];
+            if ($tipoc != null) $filtros['tipocomp'] = (string)$tipoc;
+            
+            if (!empty($id_sucursal_sql)) {
+                preg_match('/\d+/', $id_sucursal_sql, $matches);
+                if (isset($matches[0])) $filtros['id_sucursal'] = (int)$matches[0];
+            }
+
+            // En este sistema, notas se guardan en la misma coleccion ventas o en sus propias.
+            // Segun mi test_mongo_full, ventas soporta boleta/factura.
+            // El codigo legacy usa tablas diferentes para notas. En Mongo podriamos centralizar 
+            // pero para compatibilidad respetamos el nombre de coleccion que pida el controlador.
+            $coleccion = ($tabla == 'nota_credito') ? 'ventas' : $tabla; 
+            return ModeloReportes_Mongo::mdlSumaComprobantes($coleccion, $filtros);
         } else {
-            $where = "WHERE $id_sucursal fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            if ($tipoc != null) {
+                $where = "WHERE $id_sucursal_sql tipocomp=$tipoc AND fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            } else {
+                $where = "WHERE $id_sucursal_sql fecha_emision BETWEEN '$fechaInicial' AND '$fechaFinal'";
+            }
+            return ModeloReportes::mdlSumaComprobantes($tabla, $where);
         }
-        $respuesta = ModeloReportes::mdlSumaComprobantes($tabla, $where);
-        return $respuesta;
     }
 
     public function ctrReportes()
@@ -52,11 +95,19 @@ class ControladorReportes
         $resultado = ModeloReportes::mdlReportesCompras();
         echo $resultado;
     }
-    public static function ctrReporteVentasDashboard($tabla, $fechaInicial, $fechaFinal, $id_sucursal)
+    public static function ctrReporteVentasDashboard($tabla, $fechaInicial, $fechaFinal, $id_sucursal_sql)
     {
-
-        $respuesta = ModeloReportes::mdlReporteVentasDashboard($tabla, $fechaInicial, $fechaFinal, $id_sucursal);
-        return $respuesta;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $id_sucursal = null;
+            if (!empty($id_sucursal_sql)) {
+                preg_match('/\d+/', $id_sucursal_sql, $matches);
+                if (isset($matches[0])) $id_sucursal = (int)$matches[0];
+            }
+            return ModeloReportes_Mongo::mdlReporteVentasDashboard($fechaInicial, $fechaFinal, $id_sucursal);
+        } else {
+            $respuesta = ModeloReportes::mdlReporteVentasDashboard($tabla, $fechaInicial, $fechaFinal, $id_sucursal_sql);
+            return $respuesta;
+        }
     }
 
     public static function ctrReporteVentasExcel($tabla, $fechaInicial, $fechaFinal)

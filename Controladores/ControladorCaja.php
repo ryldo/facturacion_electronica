@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloCaja;
+use Modelos\ModeloCaja_Mongo;
+use Conect\Conexion;
 
 date_default_timezone_set('America/Lima');
 
@@ -13,8 +15,11 @@ class ControladorCaja
     {
 
         $tabla = 'cajas';
-
-        $respuesta = ModeloCaja::mdlMostrarCajas($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlMostrarCajas($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloCaja::mdlMostrarCajas($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 
@@ -29,7 +34,11 @@ class ControladorCaja
             'nombre' => strtoupper($_POST['nuevonombre']),
             'numero_caja' => $_POST['nuevonumero'],
         );
-        $respuesta = ModeloCaja::mdlCrearCaja($tabla, $datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlCrearCaja($tabla, $datos);
+        } else {
+            $respuesta = ModeloCaja::mdlCrearCaja($tabla, $datos);
+        }
 
         return $respuesta;
     }
@@ -48,7 +57,11 @@ class ControladorCaja
             'activo' => $_POST['cajaactiva'],
             'fecha_modifica' => $fechamodifica,
         );
-        $respuesta = ModeloCaja::mdlEditarCaja($tabla, $datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlEditarCaja($tabla, $datos);
+        } else {
+            $respuesta = ModeloCaja::mdlEditarCaja($tabla, $datos);
+        }
 
         return $respuesta;
     }
@@ -59,7 +72,11 @@ class ControladorCaja
 
         $tabla = 'arqueo_cajas';
 
-        $respuesta = ModeloCaja::mdlMostrarCajas($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlMostrarCajas($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloCaja::mdlMostrarCajas($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrMostrarArqueoCajasid($item, $valor)
@@ -67,12 +84,16 @@ class ControladorCaja
 
         $tabla = 'arqueo_cajas';
 
-        $respuesta = ModeloCaja::mdlMostrarArqueoCajas($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlMostrarArqueoCajas($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloCaja::mdlMostrarArqueoCajas($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrAperturaCaja()
     {
-        session_start();
+        if (session_status() === PHP_SESSION_NONE) session_start();
         if (empty($_POST['cajaid'])) {
             echo "DEBE ESCOGER UNA CAJA";
             exit;
@@ -89,14 +110,18 @@ class ControladorCaja
             'monto_inicial' => $_POST['montoapertura'],
             'fecha_apertura' => $fechaapertura,
         );
-        $respuesta = ModeloCaja::mdlAperturaCaja($tabla, $datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlAperturaCaja($tabla, $datos);
+        } else {
+            $respuesta = ModeloCaja::mdlAperturaCaja($tabla, $datos);
+        }
 
         return $respuesta;
     }
 
     public static function ctrCierreCaja()
     {
-        session_start();
+        if (session_status() === PHP_SESSION_NONE) session_start();
         if (empty($_POST['idCajaCierre'])) {
             echo "ERROR EN CIERRE";
             exit;
@@ -113,20 +138,36 @@ class ControladorCaja
             'gastos' => $_POST['gastos'],
             'estado' => 0,
         );
-        $respuesta = ModeloCaja::mdlCierreCaja($tabla, $datos);
+        
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCaja_Mongo::mdlCierreCaja($tabla, $datos);
+        } else {
+            $respuesta = ModeloCaja::mdlCierreCaja($tabla, $datos);
+        }
 
-$id_usuario = $_POST['idusuariocaja'];
+        $id_usuario = $_POST['idusuariocaja'];
         if ($respuesta == 'ok') {
-            $tabla = 'venta';
-            $updatev = ModeloCaja::mdlActualizarVentaCierre($tabla, $id_usuario);
-            $tabla = 'compra';
-            $updatec = ModeloCaja::mdlActualizarVentaCierre($tabla, $id_usuario);
-            $tabla = 'gastos';
-            $updatega = ModeloCaja::mdlActualizarGastoCierre($tabla, $id_usuario);
-            $tabla = 'nota_credito';
-            $updatenc = ModeloCaja::mdlActualizarNotasCierre($tabla, $id_usuario);
-            $tabla = 'nota_debito';
-            $updatend = ModeloCaja::mdlActualizarNotasCierre($tabla, $id_usuario);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $filtroVenta = ['codvendedor' => (int)$id_usuario, 'apertura' => 1];
+                ModeloCaja_Mongo::mdlActualizarAtributoCierre('ventas', $filtroVenta);
+                
+                $filtroCompra = ['codvendedor' => (int)$id_usuario, 'apertura' => 1];
+                ModeloCaja_Mongo::mdlActualizarAtributoCierre('compras', $filtroCompra);
+                
+                $filtroGasto = ['id_usuario' => (int)$id_usuario, 'apertura' => 1];
+                ModeloCaja_Mongo::mdlActualizarAtributoCierre('gastos', $filtroGasto);
+            } else {
+                $tabla = 'venta';
+                $updatev = ModeloCaja::mdlActualizarVentaCierre($tabla, $id_usuario);
+                $tabla = 'compra';
+                $updatec = ModeloCaja::mdlActualizarVentaCierre($tabla, $id_usuario);
+                $tabla = 'gastos';
+                $updatega = ModeloCaja::mdlActualizarGastoCierre($tabla, $id_usuario);
+                $tabla = 'nota_credito';
+                $updatenc = ModeloCaja::mdlActualizarNotasCierre($tabla, $id_usuario);
+                $tabla = 'nota_debito';
+                $updatend = ModeloCaja::mdlActualizarNotasCierre($tabla, $id_usuario);
+            }
         }
         return $respuesta;
     }
@@ -137,38 +178,78 @@ $id_usuario = $_POST['idusuariocaja'];
         echo $content;
     }
 
-    public static function ctrTotalVentas($where)
+    public static function ctrTotalVentas($where_sql)
     {
-        $tabla = 'venta';
-        $respuesta = ModeloCaja::mdlTotalVentas($tabla, $where);
-        return $respuesta;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = ['apertura' => 1];
+            if (preg_match('/codvendedor\s*=\s*(\d+)/', $where_sql, $matches)) {
+                $filtros['codvendedor'] = (int)$matches[1];
+            }
+            return ModeloCaja_Mongo::mdlSumaCampoPorFiltro('ventas', $filtros, 'total');
+        } else {
+            $tabla = 'venta';
+            $respuesta = ModeloCaja::mdlTotalVentas($tabla, $where_sql);
+            return $respuesta;
+        }
     }
 
-    public static function ctrTotalRegistrosVentas($where)
+    public static function ctrTotalRegistrosVentas($where_sql)
     {
-        $tabla = 'venta';
-        $respuesta = ModeloCaja::mdlTotalRegistrosVentas($tabla, $where);
-        return $respuesta;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = ['apertura' => 1];
+            if (preg_match('/codvendedor\s*=\s*(\d+)/', $where_sql, $matches)) {
+                $filtros['codvendedor'] = (int)$matches[1];
+            }
+            return ModeloCaja_Mongo::mdlContarRegistrosPorFiltro('ventas', $filtros);
+        } else {
+            $tabla = 'venta';
+            $respuesta = ModeloCaja::mdlTotalRegistrosVentas($tabla, $where_sql);
+            return $respuesta;
+        }
     }
-    public static function ctrTotalNotas($tabla, $where)
+    public static function ctrTotalNotas($tabla, $where_sql)
     {
-
-        $respuesta = ModeloCaja::mdlTotalNotas($tabla, $where);
-        return $respuesta;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = ['apertura' => 1];
+            // Para notas se usa id_usuario segun legacy
+            if (preg_match('/id_usuario\s*=\s*(\d+)/', $where_sql, $matches)) {
+                $filtros['id_usuario'] = (int)$matches[1];
+            }
+            return ModeloCaja_Mongo::mdlSumaCampoPorFiltro('ventas', $filtros, 'total');
+        } else {
+            $respuesta = ModeloCaja::mdlTotalNotas($tabla, $where_sql);
+            return $respuesta;
+        }
     }
 
 
-    public static function ctrTotalCompras($where)
+    public static function ctrTotalCompras($where_sql)
     {
-        $tabla = 'compra';
-        $respuesta = ModeloCaja::mdlTotalCompras($tabla, $where);
-        return $respuesta;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = ['apertura' => 1];
+            if (preg_match('/codvendedor\s*=\s*(\d+)/', $where_sql, $matches)) {
+                $filtros['codvendedor'] = (int)$matches[1];
+            }
+            return ModeloCaja_Mongo::mdlSumaCampoPorFiltro('compras', $filtros, 'total');
+        } else {
+            $tabla = 'compra';
+            $respuesta = ModeloCaja::mdlTotalCompras($tabla, $where_sql);
+            return $respuesta;
+        }
     }
-    public static function ctrTotalGastos($where)
+    public static function ctrTotalGastos($where_sql)
     {
-        $tabla = 'gastos';
-        $respuesta = ModeloCaja::mdlTotalGastos($tabla, $where);
-        return $respuesta;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $filtros = ['apertura' => 1];
+            if (preg_match('/id_usuario\s*=\s*(\d+)/', $where_sql, $matches)) {
+                $filtros['id_usuario'] = (int)$matches[1];
+            }
+            return ModeloCaja_Mongo::mdlSumaCampoPorFiltro('gastos', $filtros, 'monto');
+        } else {
+            $tabla = 'gastos';
+            $respuesta = ModeloCaja::mdlTotalGastos($tabla, $where_sql);
+            return $respuesta;
+        }
     }
 
     // public static function ctrActualizarVentaCierre($tabla, $datos)

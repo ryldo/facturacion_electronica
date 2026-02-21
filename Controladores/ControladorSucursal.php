@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloSucursal;
+use Modelos\ModeloSucursal_Mongo;
+use Conect\Conexion;
 use api\ApiFacturacion;
 
 class ControladorSucursal
@@ -13,7 +15,11 @@ class ControladorSucursal
     {
         $tabla = "sucursales";
 
-        $respuesta = ModeloSucursal::mdlMostrarSucursal($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloSucursal_Mongo::mdlMostrarSucursal($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloSucursal::mdlMostrarSucursal($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 
@@ -21,7 +27,11 @@ class ControladorSucursal
     {
         $tabla = "sucursales";
 
-        $respuesta = ModeloSucursal::mdlMostrarSucursalTotal($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloSucursal_Mongo::mdlMostrarSucursal($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloSucursal::mdlMostrarSucursalTotal($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 

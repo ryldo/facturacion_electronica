@@ -3,7 +3,10 @@
 namespace Controladores;
 
 use Modelos\ModeloEnvioSunat;
+use Modelos\ModeloEnvioSunat_Mongo;
 use Modelos\ModeloVentas;
+use Modelos\ModeloVentas_Mongo;
+use Conect\Conexion;
 use Controladores\ControladorEmpresa;
 use Controladores\ControladorProductos;
 use Controladores\ControladorInventarios;
@@ -54,7 +57,12 @@ class ControladorEnvioSunat
         // FIN FACTURACIÓN ELECTRÓNICA
 
 
-        $actualizarVenta = ModeloEnvioSunat::mdlActualizarVenta($idVenta, $codigosSunat);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $actualizarVenta = ModeloEnvioSunat_Mongo::mdlActualizarVenta($idVenta, $codigosSunat);
+        } else {
+            $actualizarVenta = ModeloEnvioSunat::mdlActualizarVenta($idVenta, $codigosSunat);
+        }
+
         if ($actualizarVenta == 'ok') {
 
             if ($codigosSunat['code'] >= 2000 && $codigosSunat['code'] <= 3999 && !empty($codigosSunat['code'])) {
@@ -166,7 +174,11 @@ class ControladorEnvioSunat
             $items = array();
 
             $id = $idComprobante;
-            $factura1 = ModeloVentas::mdlObtenerComprobantesId($id);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $factura1 = ModeloVentas_Mongo::mdlObtenerComprobantesId($id);
+            } else {
+                $factura1 = ModeloVentas::mdlObtenerComprobantesId($id);
+            }
             $i = 1;
             foreach ($factura1 as $k => $factura) {
 
@@ -225,20 +237,27 @@ class ControladorEnvioSunat
 
 
 
-                $insertarResumenBaja = ModeloEnvioSunat::mdlInsertarResumenBaja($cabecera, $codigosSunat);
-
-                $obtenerUltimoId = ModeloEnvioSunat::mdlObtenerUltimoResumenBajaId();
-
-                $idEnvioBaja = $obtenerUltimoId['idenvio'];
-
-                $insertarDetallesResumenBaja = ModeloEnvioSunat::mdlInsertarDetallesResumenBaja($idEnvioBaja, $items);
-
-                $idVenta = $idComprobante;
-                $datos = array(
-                    'anulado' => 'n',
-                    'idbaja'  => $idEnvioBaja
-                );
-                $actualizarVentaAnulado = ModeloEnvioSunat::mdlActualizarVentaBaja($idVenta, $datos);
+                if (Conexion::DB_MOTOR == 'mongodb') {
+                    $insertarResumenBaja = ModeloEnvioSunat_Mongo::mdlInsertarResumenBaja($cabecera, $codigosSunat);
+                    $obtenerUltimoId = ModeloEnvioSunat_Mongo::mdlObtenerUltimoResumenBajaId();
+                    $idEnvioBaja = $obtenerUltimoId['idenvio'];
+                    $datos = array(
+                        'anulado' => 'n',
+                        'idbaja'  => $idEnvioBaja
+                    );
+                    $actualizarVentaAnulado = ModeloEnvioSunat_Mongo::mdlActualizarVentaBaja($idVenta, $datos);
+                } else {
+                    $insertarResumenBaja = ModeloEnvioSunat::mdlInsertarResumenBaja($cabecera, $codigosSunat);
+                    $obtenerUltimoId = ModeloEnvioSunat::mdlObtenerUltimoResumenBajaId();
+                    $idEnvioBaja = $obtenerUltimoId['idenvio'];
+                    $insertarDetallesResumenBaja = ModeloEnvioSunat::mdlInsertarDetallesResumenBaja($idEnvioBaja, $items);
+                    $idVenta = $idComprobante;
+                    $datos = array(
+                        'anulado' => 'n',
+                        'idbaja'  => $idEnvioBaja
+                    );
+                    $actualizarVentaAnulado = ModeloEnvioSunat::mdlActualizarVentaBaja($idVenta, $datos);
+                }
 
                 $item = 'idventa';
                 $valor = $idVenta;
@@ -269,7 +288,11 @@ class ControladorEnvioSunat
     public static function ctrMostrarBajas($item, $valor)
     {
         $tabla = 'envio_resumen';
-        $respuesta = ModeloEnvioSunat::mdlMostrarBajas($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEnvioSunat_Mongo::mdlMostrarBajas($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEnvioSunat::mdlMostrarBajas($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrMostrarBaja($item, $valor)

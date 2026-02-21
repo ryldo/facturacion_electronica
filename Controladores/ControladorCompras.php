@@ -6,7 +6,10 @@ use Controladores\ControladorProveedores;
 use Controladores\ControladorEmpresa;
 use Controladores\ControladorInventarios;
 use Modelos\ModeloCompras;
+use Modelos\ModeloCompras_Mongo;
 use Modelos\ModeloProductos;
+use Modelos\ModeloProductos_Mongo;
+use Conect\Conexion;
 
 class ControladorCompras
 {
@@ -14,15 +17,21 @@ class ControladorCompras
     public static function ctrMostrarCompras($item, $valor)
     {
         $tabla = "compra";
-        $respuesta = ModeloCompras::mdlMostrarCompras($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCompras_Mongo::mdlMostrarCompras('compras', $item, $valor);
+        } else {
+            $respuesta = ModeloCompras::mdlMostrarCompras($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 
-    // MOSTRAR COMPRAS
     public static function ctrMostrarDetallesCompras($item, $valor)
     {
-        $tabla = "compra_detalle";
-        $respuesta = ModeloCompras::mdlMostrarDetallesCompras($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCompras_Mongo::mdlMostrarDetallesCompras('compras', $item, $valor);
+        } else {
+            $respuesta = ModeloCompras::mdlMostrarDetallesCompras("compra_detalle", $item, $valor);
+        }
         return $respuesta;
     }
 
@@ -313,11 +322,20 @@ $('#idProductoc').val('');
 
                 // var_dump($datosTotales);
                 $id_sucursal = $datos['idSucursal'];
-                $insertarCompra = ModeloCompras::mdlInsertarCompra($id_sucursal, $comprobante);
+                
+                if (Conexion::DB_MOTOR == 'mongodb') {
+                    $insertarCompra = ModeloCompras_Mongo::mdlInsertarCompra($id_sucursal, $comprobante, $detalle);
+                    $compra = ModeloCompras_Mongo::mdlObtenerUltimoComprobanteId();
+                } else {
+                    $insertarCompra = ModeloCompras::mdlInsertarCompra($id_sucursal, $comprobante);
+                    $compra = ModeloCompras::mdlObtenerUltimoComprobanteId();
+                }
 
-                $compra = ModeloCompras::mdlObtenerUltimoComprobanteId();
                 $idcompra = $compra['id'];
-                $insertarDetalles = ModeloCompras::mdlInsertarDetalles($idcompra, $detalle);
+                
+                if (Conexion::DB_MOTOR != 'mongodb') {
+                    $insertarDetalles = ModeloCompras::mdlInsertarDetalles($idcompra, $detalle);
+                }
 
                 if ($insertarCompra == "ok") {
 

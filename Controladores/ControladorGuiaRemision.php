@@ -2,27 +2,30 @@
 
 namespace Controladores;
 
-use Modelos\ModeloGuiaRemision;
-use Modelos\ModeloEnvioSunat;
-use Modelos\ModeloVentas;
-use Modelos\ModeloProductos;
-use Modelos\ModeloClientes;
-use Controladores\ControladorEmpresa;
-use Controladores\ControladorSucursal;
-use api\GeneradorXML;
 use api\ApiFacturacion;
+use Modelos\ModeloGuiaRemision;
+use Modelos\ModeloGuiaRemision_Mongo;
+use Conect\Conexion;
 
 class ControladorGuiaRemision
 {
 
     public static function ctrMostrar($tabla, $item, $valor)
     {
-        $respuesta = ModeloGuiaRemision::mdlMostrar($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloGuiaRemision_Mongo::mdlMostrar($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloGuiaRemision::mdlMostrar($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrMostrarDetalles($tabla, $item, $valor)
     {
-        $respuesta = ModeloGuiaRemision::mdlMostrarDetalles($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloGuiaRemision_Mongo::mdlMostrarDetalles($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloGuiaRemision::mdlMostrarDetalles($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 
@@ -73,9 +76,13 @@ class ControladorGuiaRemision
     }
 
 
-    public static function ctrGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket)
+    public static function ctrGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket, $detalle = null)
     {
-        $respuesta = ModeloGuiaRemision::mdlGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloGuiaRemision_Mongo::mdlGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket, $detalle);
+        } else {
+            $respuesta = ModeloGuiaRemision::mdlGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket);
+        }
         return $respuesta;
     }
     public static function ctrCrearGuia($datosForm)
@@ -311,11 +318,18 @@ class ControladorGuiaRemision
                 );
                 $id_sucursal = $datosForm['idSucursal'];
                 $actualizarSerie = ControladorSunat::ctrActualizarCorrelativo($datos);
-                $guardarGuia = ControladorGuiaRemision::ctrGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket);
-                $guiaid = ModeloGuiaRemision::mdlObtenerUltimoComprobanteIdGuia();
+                
+                if (Conexion::DB_MOTOR == 'mongodb') {
+                    $guardarGuia = ControladorGuiaRemision::ctrGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket, $detalle);
+                    $guiaid = ModeloGuiaRemision_Mongo::mdlObtenerUltimoComprobanteIdGuia();
+                } else {
+                    $guardarGuia = ControladorGuiaRemision::ctrGuardarGuia($id_sucursal, $datosGuia, $codigosSunat, $ticket);
+                    $guiaid = ModeloGuiaRemision::mdlObtenerUltimoComprobanteIdGuia();
+                    $idGuia = $guiaid['id'];
+                    $insertarDetalles = ModeloGuiaRemision::mdlInsertarDetallesGuia($idGuia, $detalle);
+                }
+                
                 $idGuia = $guiaid['id'];
-
-                $insertarDetalles = ModeloGuiaRemision::mdlInsertarDetallesGuia($idGuia, $detalle);
 
 
                 if ($guardarGuia == 'ok') {

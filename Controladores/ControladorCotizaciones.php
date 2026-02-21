@@ -2,11 +2,10 @@
 
 namespace Controladores;
 
-use Modelos\ModeloCotizaciones;
-use Modelos\ModeloProductos;
-use Modelos\ModeloClientes;
-use api\GeneradorXML;
 use api\ApiFacturacion;
+use Modelos\ModeloCotizaciones;
+use Modelos\ModeloCotizaciones_Mongo;
+use Conect\Conexion;
 
 require_once "cantidad_en_letras.php";
 
@@ -17,7 +16,11 @@ class ControladorCotizaciones
 	public static function ctrMostrarCotizacion($item, $valor)
 	{
 		$tabla = "cotizaciones";
-		$respuesta = ModeloCotizaciones::mdlMostrarCotizacion($tabla, $item, $valor);
+		if (Conexion::DB_MOTOR == 'mongodb') {
+			$respuesta = ModeloCotizaciones_Mongo::mdlMostrarCotizacion($tabla, $item, $valor);
+		} else {
+			$respuesta = ModeloCotizaciones::mdlMostrarCotizacion($tabla, $item, $valor);
+		}
 		return $respuesta;
 	}
 	// MOSTRAR VENTAS
@@ -32,7 +35,11 @@ class ControladorCotizaciones
 	public static function ctrMostrarDetalles($item, $valor)
 	{
 		$tabla = "detalle_cotizaciones";
-		$respuesta = ModeloCotizaciones::mdlMostrarDetallesCotizaciones($tabla, $item, $valor);
+		if (Conexion::DB_MOTOR == 'mongodb') {
+			$respuesta = ModeloCotizaciones_Mongo::mdlMostrarDetallesCotizaciones($tabla, $item, $valor);
+		} else {
+			$respuesta = ModeloCotizaciones::mdlMostrarDetallesCotizaciones($tabla, $item, $valor);
+		}
 		return $respuesta;
 	}
 	// MOSTRAR VENTAS DETALLES PRODUCTOS
@@ -429,17 +436,21 @@ class ControladorCotizaciones
 				//REGISTRO EN BASE DE DATOS
 
 				$id_sucursal = $doc['idSucursal'];
-				$insertarCotizacion = ModeloCotizaciones::mdlInsertarCotizacion($id_sucursal, $comprobante);
-
-				$cotizacion = ModeloCotizaciones::mdlObtenerUltimoComprobanteId();
+				if (Conexion::DB_MOTOR == 'mongodb') {
+					$insertarCotizacion = ModeloCotizaciones_Mongo::mdlInsertarCotizacion($id_sucursal, $comprobante, $detalle);
+					$cotizacion = ModeloCotizaciones_Mongo::mdlObtenerUltimoComprobanteId();
+				} else {
+					$insertarCotizacion = ModeloCotizaciones::mdlInsertarCotizacion($id_sucursal, $comprobante);
+					$cotizacion = ModeloCotizaciones::mdlObtenerUltimoComprobanteId();
+					$idcotizacion = $cotizacion['id'];
+					$insertarDetalles = ModeloCotizaciones::mdlInsertarDetallesCotizaciones($idcotizacion, $detalle);
+					if ($comprobante['tipopago'] == 'Credito') {
+						$insertarVentaCredito = ModeloCotizaciones::mdlInsertarVentaCredito($idcotizacion, $comprobante);
+					}
+				}
 
 				$idcotizacion = $cotizacion['id'];
 				$_SESSION['idventa'] = $idcotizacion;
-
-				$insertarDetalles = ModeloCotizaciones::mdlInsertarDetallesCotizaciones($idcotizacion, $detalle);
-				if ($comprobante['tipopago'] == 'Credito') {
-					$insertarVentaCredito = ModeloCotizaciones::mdlInsertarVentaCredito($idcotizacion, $comprobante);
-				}
 				//FIN DE REGISTRO EN BASE DE DATOS
 				//echo "VENTA CORRECTA";
 				if ($insertarCotizacion == 'ok') {

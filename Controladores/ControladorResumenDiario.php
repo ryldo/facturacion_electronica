@@ -2,10 +2,10 @@
 
 namespace Controladores;
 
-use Modelos\ModeloResumenDiario;
-use api\GeneradorXML;
-use api\ApiFacturacion;
 use Controladores\ControladorSucursal;
+use Modelos\ModeloResumenDiario;
+use Modelos\ModeloResumenDiario_Mongo;
+use Conect\Conexion;
 
 class ControladorResumenDiario
 {
@@ -17,7 +17,12 @@ class ControladorResumenDiario
         $tipocomp = '03';
         $estado = '';
         // $id_sucursal = $_SESSION['id_sucursal'];
-        $respuesta = ModeloResumenDiario::mdlMostrarComprobantes($fecha, $tipocomp, $estado, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $id_sucursal_clean = "id_sucursal = " . $_SESSION['id_sucursal'];
+            $respuesta = ModeloResumenDiario_Mongo::mdlMostrarComprobantes($fecha, $tipocomp, $estado, $id_sucursal_clean);
+        } else {
+            $respuesta = ModeloResumenDiario::mdlMostrarComprobantes($fecha, $tipocomp, $estado, $id_sucursal);
+        }
 
         foreach ($respuesta as $k => $v) {
 
@@ -39,7 +44,11 @@ class ControladorResumenDiario
         $tipocomp = '03';
         $estado = '';
         $id_sucursal = "id_sucursal = " . $_SESSION['id_sucursal'] . " AND";
-        $respuesta = ModeloResumenDiario::mdlMostrarComprobantes($fecha, $tipocomp, $estado, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloResumenDiario_Mongo::mdlMostrarComprobantes($fecha, $tipocomp, $estado, $id_sucursal);
+        } else {
+            $respuesta = ModeloResumenDiario::mdlMostrarComprobantes($fecha, $tipocomp, $estado, $id_sucursal);
+        }
 
         if ($respuesta == 'error' || $respuesta == null) {
             echo "<script>
@@ -186,20 +195,21 @@ class ControladorResumenDiario
 
 
 
-                    $insertarResumen = ModeloResumenDiario::mdlInsertarResumen($cabecera, $codigosSunat);
-
-                    $obtenerUltimoId = ModeloResumenDiario::mdlObtenerUltimoResumenId();
-
-                    $idEnvio = $obtenerUltimoId['idenvio'];
-
-                    $insertarDetallesResumenBaja = ModeloResumenDiario::mdlInsertarDetallesResumen($idEnvio, $items);
-
-                    // $idVenta = $idComprobante;
-                    $datos = array(
-                        'resumen' => 's',
-                        'idbaja'  => $idEnvio
-                    );
-                    $actualizarVentaAnulado = ModeloResumenDiario::mdlActualizarVentaResumen($items, $datos);
+                    if (Conexion::DB_MOTOR == 'mongodb') {
+                        $insertarResumen = ModeloResumenDiario_Mongo::mdlInsertarResumen($cabecera, $codigosSunat, $items);
+                        $datos = array('resumen' => 's');
+                        $actualizarVentaAnulado = ModeloResumenDiario_Mongo::mdlActualizarVentaResumen($items, $datos);
+                    } else {
+                        $insertarResumen = ModeloResumenDiario::mdlInsertarResumen($cabecera, $codigosSunat);
+                        $obtenerUltimoId = ModeloResumenDiario::mdlObtenerUltimoResumenId();
+                        $idEnvio = $obtenerUltimoId['idenvio'];
+                        $insertarDetallesResumenBaja = ModeloResumenDiario::mdlInsertarDetallesResumen($idEnvio, $items);
+                        $datos = array(
+                            'resumen' => 's',
+                            'idbaja'  => $idEnvio
+                        );
+                        $actualizarVentaAnulado = ModeloResumenDiario::mdlActualizarVentaResumen($items, $datos);
+                    }
                 }
 
                 //    echo 'Envío realizado';

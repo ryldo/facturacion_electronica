@@ -2,10 +2,16 @@
 // MOSTRAR UNIDADES DE MEDIDA 
 namespace Controladores;
 use Modelos\ModeloSunat;
+use Modelos\ModeloSunat_Mongo;
+use Conect\Conexion;
 class ControladorSunat{
 public static function ctrMostrarUnidadMedida($item, $valor){
     
     $tabla = "unidad";
+    if (Conexion::DB_MOTOR == 'mongodb') {
+        $respuesta = ModeloSunat_Mongo::mdlMostrarMaestra($tabla, $item, $valor);
+        if ($respuesta) return $respuesta;
+    }
     $respuesta = ModeloSunat::mdlMostrarUnidadMedida($tabla, $item, $valor);
     return $respuesta;
 }
@@ -32,7 +38,11 @@ public static function ctrMostrarTipoDocumento($item, $valor){
 public static function ctrMostrarSerie($valor, $id_sucursal){
     $tabla = "serie";
     $item = "tipocomp";
-    $respuesta = ModeloSunat::mdlMostrarSerie($tabla, $item, $valor, $id_sucursal);
+    if (Conexion::DB_MOTOR == 'mongodb') {
+        $respuesta = ModeloSunat_Mongo::mdlMostrarSerie($tabla, $item, $valor, $id_sucursal);
+    } else {
+        $respuesta = ModeloSunat::mdlMostrarSerie($tabla, $item, $valor, $id_sucursal);
+    }
     return $respuesta;
 }
 public static function ctrMostrarSerieNotas($valor, $valor2, $id_sucursal){
@@ -51,7 +61,11 @@ public static function ctrTipoComprobante($valor){
 
 public static function ctrMostrarCorrelativo($item, $valor){
     $tabla = "serie";
-    $respuesta = ModeloSunat::mdlMostrarCorrelativo($tabla, $item, $valor);
+    if (Conexion::DB_MOTOR == 'mongodb') {
+        $respuesta = ModeloSunat_Mongo::mdlMostrarCorrelativo($tabla, $item, $valor);
+    } else {
+        $respuesta = ModeloSunat::mdlMostrarCorrelativo($tabla, $item, $valor);
+    }
     return $respuesta;
 }
 public static function ctrMostrarCorrelativoPos($item,$valor, $id_sucursal){
@@ -62,7 +76,11 @@ public static function ctrMostrarCorrelativoPos($item,$valor, $id_sucursal){
 
 public static function ctrActualizarCorrelativo($datos){
     $tabla = "serie";
-    $repuesta = ModeloSunat::mdlEditarCorrelativo($tabla, $datos);
+    if (Conexion::DB_MOTOR == 'mongodb') {
+        $respuesta = ModeloSunat_Mongo::mdlEditarCorrelativo($tabla, $datos);
+    } else {
+        $repuesta = ModeloSunat::mdlEditarCorrelativo($tabla, $datos);
+    }
 }
 
 public static function ctrActualizarSerieResumen($datos){

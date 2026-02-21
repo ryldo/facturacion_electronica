@@ -1,7 +1,10 @@
 <?php
 namespace Controladores;
 use Modelos\ModeloCategorias;
+use Modelos\ModeloCategorias_Mongo;
 use Modelos\ModeloProductos;
+use Modelos\ModeloProductos_Mongo;
+use Conect\Conexion;
 
 class ControladorCategorias{
     public function ctrCrearCategoria(){
@@ -10,7 +13,11 @@ class ControladorCategorias{
             if(preg_match('/^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ ]+$/', $_POST['nuevaCategoria'])){
                 $table = "categorias";
                 $datos = strtoupper($_POST['nuevaCategoria']);
-                 $respuesta = ModeloCategorias::mdlCrearCategoria($table,$datos);
+                 if (Conexion::DB_MOTOR == 'mongodb') {
+                    $respuesta = ModeloCategorias_Mongo::mdlCrearCategoria($table, $datos);
+                 } else {
+                    $respuesta = ModeloCategorias::mdlCrearCategoria($table, $datos);
+                 }
                  if($respuesta == 'ok'){
                     echo "<script>
                     Swal.fire({
@@ -52,7 +59,11 @@ class ControladorCategorias{
     public static function ctrMostrarCategorias($item, $valor){
 
         $tabla = "categorias";
-        $respuesta = ModeloCategorias::mdlMostrarCategorias($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloCategorias_Mongo::mdlMostrarCategorias($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloCategorias::mdlMostrarCategorias($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 
@@ -66,7 +77,11 @@ class ControladorCategorias{
                 $datos = array('categoria'=> strtoupper($_POST['editarCategoria']),
                                 'id' => $_POST['idCategoria']);
 
-                 $respuesta = ModeloCategorias::mdlEditarCategoria($table,$datos);
+                 if (Conexion::DB_MOTOR == 'mongodb') {
+                    $respuesta = ModeloCategorias_Mongo::mdlEditarCategoria($table, $datos);
+                 } else {
+                    $respuesta = ModeloCategorias::mdlEditarCategoria($table, $datos);
+                 }
 
                  if($respuesta == 'ok'){
                     echo "<script>
@@ -107,15 +122,20 @@ class ControladorCategorias{
 
     public static function ctrEliminarCategoria($datos){
         if(isset($datos)){
-            $tabla = 'productos';
-            $item = 'id_categoria';
-            $valor = $datos;
-            $producto = ModeloProductos::mdlMostrarProductos($tabla, $item, $valor);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $producto = ModeloProductos_Mongo::mdlMostrarProductos('productos', 'id_categoria', $datos, null);
+            } else {
+                $producto = ModeloProductos::mdlMostrarProductos('productos', 'id_categoria', $datos, null);
+            }
 
             if(!$producto){
 
             $tabla = 'categorias';
-            $respuesta = ModeloCategorias::mdlEliminarCategoria($tabla, $datos);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloCategorias_Mongo::mdlEliminarCategoria($tabla, $datos);
+            } else {
+                $respuesta = ModeloCategorias::mdlEliminarCategoria($tabla, $datos);
+            }
         if($respuesta == 'ok'){
            echo 'success';
         }

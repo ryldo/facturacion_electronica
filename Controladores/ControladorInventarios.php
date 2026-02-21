@@ -4,6 +4,7 @@ namespace Controladores;
 
 
 use Modelos\ModeloInventarios;
+use Modelos\ModeloInventarios_Mongo;
 use Conect\Conexion;
 use Controladores\ControladorEmpresa;
 // use Modelos\ModeloCategorias;
@@ -17,7 +18,11 @@ class ControladorInventarios
     {
 
         $tabla = 'inventario';
-        $respuesta = ModeloInventarios::mdlNuevaEntrada($tabla, $detalle, $comprobante, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlNuevaEntrada($tabla, $detalle, $comprobante, $id_sucursal);
+        } else {
+            $respuesta = ModeloInventarios::mdlNuevaEntrada($tabla, $detalle, $comprobante, $id_sucursal);
+        }
         return $respuesta;
     }
 
@@ -25,14 +30,22 @@ class ControladorInventarios
     {
 
         $tabla = "inventario";
-        $respuesta = ModeloInventarios::mdlNuevaSalida($tabla, $detalle, $comprobante, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlNuevaSalida($tabla, $detalle, $comprobante, $id_sucursal);
+        } else {
+            $respuesta = ModeloInventarios::mdlNuevaSalida($tabla, $detalle, $comprobante, $id_sucursal);
+        }
         return $respuesta;
     }
     public static function ctrNuevaSalidaGuia($detalle, $comprobante, $id_sucursal)
     {
 
         $tabla = "inventario";
-        $respuesta = ModeloInventarios::mdlNuevaSalidaGuia($tabla, $detalle, $comprobante, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlNuevaSalidaGuia($tabla, $detalle, $comprobante, $id_sucursal);
+        } else {
+            $respuesta = ModeloInventarios::mdlNuevaSalidaGuia($tabla, $detalle, $comprobante, $id_sucursal);
+        }
         return $respuesta;
     }
 
@@ -40,14 +53,22 @@ class ControladorInventarios
     {
 
         $tabla = "inventario";
-        $respuesta = ModeloInventarios::mdlNuevaDevolucionCompra($tabla, $detalle, $comprobante, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlNuevaDevolucionCompra($tabla, $detalle, $comprobante, $id_sucursal);
+        } else {
+            $respuesta = ModeloInventarios::mdlNuevaDevolucionCompra($tabla, $detalle, $comprobante, $id_sucursal);
+        }
         return $respuesta;
     }
     public static function ctrNuevaDevolucionVenta($detalle, $comprobante, $id_sucursal)
     {
 
         $tabla = "inventario";
-        $respuesta = ModeloInventarios::mdlNuevaDevolucionVenta($tabla, $detalle, $comprobante, $id_sucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlNuevaDevolucionVenta($tabla, $detalle, $comprobante, $id_sucursal);
+        } else {
+            $respuesta = ModeloInventarios::mdlNuevaDevolucionVenta($tabla, $detalle, $comprobante, $id_sucursal);
+        }
         return $respuesta;
     }
     
@@ -63,7 +84,11 @@ class ControladorInventarios
     {
 
         $tabla = 'inventario';
-        $respuesta = ModeloInventarios::mdlNuevoAjusteInventario($tabla, $datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlNuevoAjusteInventario($tabla, $datos);
+        } else {
+            $respuesta = ModeloInventarios::mdlNuevoAjusteInventario($tabla, $datos);
+        }
         return $respuesta;
     }
 
@@ -72,7 +97,11 @@ class ControladorInventarios
     {
 
         $tabla = "inventario";
-        $respuesta = ModeloInventarios::mdlMostrarInventarios($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloInventarios_Mongo::mdlMostrarInventarios($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloInventarios::mdlMostrarInventarios($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     // public static function ctrMostrarInventariosKardex($item, $valor)

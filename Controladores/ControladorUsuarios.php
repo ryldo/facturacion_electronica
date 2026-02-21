@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloUsuarios;
+use Modelos\ModeloUsuarios_Mongo;
+use Conect\Conexion;
 use Controladores\ControladorEmpresa;
 use Controladores\ControladorSucursal;
 use Modelos\ModeloEmpresa;
@@ -42,7 +44,11 @@ class ControladorUsuarios
                             $item = "usuario";
                             $valor = $user;
 
-                            $respuesta =    ModeloUsuarios::mdlMostrarUsuarios($tabla, $item, $valor);
+                            if (Conexion::DB_MOTOR == 'mongodb') {
+                                $respuesta = ModeloUsuarios_Mongo::mdlMostrarUsuarios($tabla, $item, $valor);
+                            } else {
+                                $respuesta = ModeloUsuarios::mdlMostrarUsuarios($tabla, $item, $valor);
+                            }
 
                             if ($respuesta == true && $respuesta['usuario'] == $user && $respuesta['password'] == $encriptar) {
 
@@ -107,7 +113,11 @@ class ControladorUsuarios
                     $item = "usuario";
                     $valor = $user;
 
-                    $respuesta =    ModeloUsuarios::mdlMostrarUsuarios($tabla, $item, $valor);
+                    if (Conexion::DB_MOTOR == 'mongodb') {
+                        $respuesta = ModeloUsuarios_Mongo::mdlMostrarUsuarios($tabla, $item, $valor);
+                    } else {
+                        $respuesta = ModeloUsuarios::mdlMostrarUsuarios($tabla, $item, $valor);
+                    }
 
                     if ($respuesta == true && $respuesta['usuario'] == $user && $respuesta['password'] == $encriptar) {
 
@@ -129,12 +139,15 @@ class ControladorUsuarios
                             // $horas = date("H:i:s");
                             // $fechaHora = $fecha.' '.$horas;
 
-                            $item1 = 'ultimo_login';
-                            $valor1 = $fechaHora;
-                            $item2 = 'id';
+                            $item2 = "id";
                             $valor2 = $respuesta['id'];
 
-                            $ultimoLogin = ModeloUsuarios::mdlActualizarUsuario($tabla, $item1, $valor1, $item2, $valor2);
+                            if (Conexion::DB_MOTOR == 'mysql') {
+                                $ultimoLogin = ModeloUsuarios::mdlActualizarUsuario($tabla, $item1, $valor1, $item2, $valor2);
+                            } else {
+                                // En MongoDB el registro de login es opcional o se implementa distinto
+                                $ultimoLogin = 'ok';
+                            }
 
                             if ($ultimoLogin == 'ok') {
 

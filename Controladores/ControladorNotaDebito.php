@@ -2,11 +2,10 @@
 
 namespace Controladores;
 
-use Modelos\ModeloNotaDebito;
-use api\GeneradorXML;
-use api\ApiFacturacion;
-use Controladores\ControladorInventarios;
 use Controladores\ControladorSucursal;
+use Modelos\ModeloNotaDebito;
+use Modelos\ModeloNotaDebito_Mongo;
+use Conect\Conexion;
 
 require_once "cantidad_en_letras.php";
 
@@ -17,15 +16,22 @@ class ControladorNotaDebito
 	public static function ctrMostrarNotaDebito($item, $valor)
 	{
 		$tabla = "nota_debito";
-		$respuesta = ModeloNotaDebito::mdlMostrarNotaDebito($tabla, $item, $valor);
+		if (Conexion::DB_MOTOR == 'mongodb') {
+			$respuesta = ModeloNotaDebito_Mongo::mdlMostrarNotaDebito($tabla, $item, $valor);
+		} else {
+			$respuesta = ModeloNotaDebito::mdlMostrarNotaDebito($tabla, $item, $valor);
+		}
 		return $respuesta;
 	}
 
 	// MOSTRAR  DETALLES NOTA DE CRÉDITO Y PRODUCTOS
 	public static function ctrDetallesNotaDebitoProductos($item, $valor)
 	{
-
-		$respuesta = ModeloNotaDebito::mdlDetallesNotaDebitoProductos($item, $valor);
+		if (Conexion::DB_MOTOR == 'mongodb') {
+			$respuesta = ModeloNotaDebito_Mongo::mdlDetallesNotaDebitoProductos($item, $valor);
+		} else {
+			$respuesta = ModeloNotaDebito::mdlDetallesNotaDebitoProductos($item, $valor);
+		}
 		return $respuesta;
 	}
 
@@ -336,18 +342,20 @@ class ControladorNotaDebito
 				$actualizarSerie = ControladorSunat::ctrActualizarCorrelativo($datos);
 				//REGISTRO EN BASE DE DATOS
 				$id_sucursal = $doc['idSucursal'];
-				$insertarVenta = ModeloNotaDebito::mdlInsertarNotaDebito($id_sucursal, $comprobante, $codigosSunat);
-
-
-				$notaDebito = ModeloNotaDebito::mdlObtenerUltimaNotaDebitoId();
-
-				$idnd = $notaDebito['id'];
-
-				$insertarDetalles = ModeloNotaDebito::mdlInsertarDetallesNotaDebito($idnd, $detalle);
-
-				$item = $venta['id'];
-				$valor = $idnd;
-				$actualizarVenta = ModeloNotaDebito::mdlActualizarVentaND($item, $valor);
+				if (Conexion::DB_MOTOR == 'mongodb') {
+					$insertarVenta = ModeloNotaDebito_Mongo::mdlInsertarNotaDebito($id_sucursal, $comprobante, $codigosSunat, $detalle);
+					$notaDebito = ModeloNotaDebito_Mongo::mdlObtenerUltimaNotaDebitoId();
+					$idnd = $notaDebito['id'];
+					$itemVenta = $venta['id'];
+					$actualizarVenta = ModeloNotaDebito_Mongo::mdlActualizarVentaND($itemVenta, $idnd);
+				} else {
+					$insertarVenta = ModeloNotaDebito::mdlInsertarNotaDebito($id_sucursal, $comprobante, $codigosSunat);
+					$notaDebito = ModeloNotaDebito::mdlObtenerUltimaNotaDebitoId();
+					$idnd = $notaDebito['id'];
+					$insertarDetalles = ModeloNotaDebito::mdlInsertarDetallesNotaDebito($idnd, $detalle);
+					$itemVenta = $venta['id'];
+					$actualizarVenta = ModeloNotaDebito::mdlActualizarVentaND($itemVenta, $idnd);
+				}
 				//FIN DE REGISTRO EN BASE DE DATOS
 				//echo "NOTA DE CRÉDITO REGISTRADA";
 				if ($insertarVenta == 'ok') {

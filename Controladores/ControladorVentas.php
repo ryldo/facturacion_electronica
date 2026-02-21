@@ -3,8 +3,12 @@
 namespace Controladores;
 
 use Modelos\ModeloVentas;
+use Modelos\ModeloVentas_Mongo;
 use Modelos\ModeloProductos;
+use Modelos\ModeloProductos_Mongo;
 use Modelos\ModeloClientes;
+use Modelos\ModeloClientes_Mongo;
+use Conect\Conexion;
 use api\GeneradorXML;
 use api\ApiFacturacion;
 // use Controladores\ControladorVentas as  ControladoresControladorVentas;
@@ -21,7 +25,11 @@ class ControladorVentas
     public static function ctrMostrarVentas($item, $valor)
     {
         $tabla = "venta";
-        $respuesta = ModeloVentas::mdlMostrarVentas($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloVentas_Mongo::mdlMostrarVentas('ventas', $item, $valor);
+        } else {
+            $respuesta = ModeloVentas::mdlMostrarVentas($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     // MOSTRAR VENTAS
@@ -49,8 +57,11 @@ class ControladorVentas
     // MOSTRAR VENTAS DETALLES PRODUCTOS
     public static function ctrMostrarDetallesProductos($item, $valor)
     {
-
-        $respuesta = ModeloVentas::mdlMostrarDetallesProductos($item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloVentas_Mongo::mdlMostrarDetallesProductos($item, $valor);
+        } else {
+            $respuesta = ModeloVentas::mdlMostrarDetallesProductos($item, $valor);
+        }
         return $respuesta;
     }
 
@@ -913,15 +924,23 @@ class ControladorVentas
                 //REGISTRO EN BASE DE DATOS
 
                 $id_sucursal = $doc['idSucursal'];
-                $insertarVenta = ModeloVentas::mdlInsertarVenta($id_sucursal, $comprobante, $codigosSunat);
-
-                $venta = ModeloVentas::mdlObtenerUltimoComprobanteId();
+                
+                if (Conexion::DB_MOTOR == 'mongodb') {
+                    $insertarVenta = ModeloVentas_Mongo::mdlInsertarVenta($id_sucursal, $comprobante, $codigosSunat, $detalle);
+                    $venta = ModeloVentas_Mongo::mdlObtenerUltimoComprobanteId();
+                } else {
+                    $insertarVenta = ModeloVentas::mdlInsertarVenta($id_sucursal, $comprobante, $codigosSunat);
+                    $venta = ModeloVentas::mdlObtenerUltimoComprobanteId();
+                }
 
                 $idventa = $venta['id'];
                 $_SESSION['idventa'] = $idventa;
 
-                $insertarDetalles = ModeloVentas::mdlInsertarDetalles($idventa, $detalle);
-                if ($comprobante['tipopago'] == 'Credito') {
+                if (Conexion::DB_MOTOR != 'mongodb') {
+                    $insertarDetalles = ModeloVentas::mdlInsertarDetalles($idventa, $detalle);
+                }
+                
+                if ($comprobante['tipopago'] == 'Credito' && Conexion::DB_MOTOR != 'mongodb') {
                     $insertarVentaCredito = ModeloVentas::mdlInsertarVentaCredito($idventa, $comprobante);
                 }
                 //FIN DE REGISTRO EN BASE DE DATOS

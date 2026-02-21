@@ -13,6 +13,14 @@ class Conexion
     const USER = 'root';
     const PASSWORD = '';
     const BDNAME = 'bdsistema';
+
+    /* 
+    * DEFINICIÓN DEL MOTOR DE BASE DE DATOS ACTIVO
+    * 'mysql' -> Usa la base de datos relacional tradicional.
+    * 'mongodb' -> Usa la base de datos documental (Tesis NoSQL).
+    */
+    const DB_MOTOR = 'mysql'; 
+
     public static function conectar()
     {
         try {

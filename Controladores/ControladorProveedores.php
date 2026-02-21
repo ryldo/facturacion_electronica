@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloProveedores;
+use Modelos\ModeloProveedores_Mongo;
+use Conect\Conexion;
 
 class ControladorProveedores
 {
@@ -12,15 +14,22 @@ class ControladorProveedores
    {
 
       $tabla = "proveedores";
-      $respuesta = ModeloProveedores::mdlMostrarProveedores($tabla, $item, $valor);
+      if (Conexion::DB_MOTOR == 'mongodb') {
+         $respuesta = ModeloProveedores_Mongo::mdlMostrarProveedores($tabla, $item, $valor);
+      } else {
+         $respuesta = ModeloProveedores::mdlMostrarProveedores($tabla, $item, $valor);
+      }
       return $respuesta;
    }
 
    public static function ctrGuardarProveedor($datos)
    {
       $tabla = "proveedores";
-
-      $respuesta = ModeloProveedores::mdlGuardarProveedor($tabla, $datos);
+      if (Conexion::DB_MOTOR == 'mongodb') {
+         $respuesta = ModeloProveedores_Mongo::mdlGuardarProveedor($tabla, $datos);
+      } else {
+         $respuesta = ModeloProveedores::mdlGuardarProveedor($tabla, $datos);
+      }
       return $respuesta;
    }
    public static function ctrGuardarNuevoProveedor()
@@ -41,7 +50,11 @@ class ControladorProveedores
 
 
          );
-         $respuesta = ModeloProveedores::mdlGuardarProveedor($tabla, $datos);
+         if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloProveedores_Mongo::mdlGuardarProveedor($tabla, $datos);
+         } else {
+            $respuesta = ModeloProveedores::mdlGuardarProveedor($tabla, $datos);
+         }
          if ($respuesta == "ok") {
 
             echo "<script> 
@@ -87,7 +100,11 @@ class ControladorProveedores
 
 
          );
-         $respuesta = ModeloProveedores::mdlEditarProveedor($tabla, $datos);
+         if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloProveedores_Mongo::mdlEditarProveedor($tabla, $datos);
+         } else {
+            $respuesta = ModeloProveedores::mdlEditarProveedor($tabla, $datos);
+         }
          if ($respuesta == "ok") {
 
             echo "<script> 
@@ -125,7 +142,11 @@ class ControladorProveedores
    public static function ctrBucarProveedor($valor)
    {
       $tabla = "proveedores";
-      $respuesta = ModeloProveedores::mdlBuscarProveedor($tabla, $valor);
+      if (Conexion::DB_MOTOR == 'mongodb') {
+         $respuesta = ModeloProveedores_Mongo::mdlBuscarProveedor($tabla, $valor);
+      } else {
+         $respuesta = ModeloProveedores::mdlBuscarProveedor($tabla, $valor);
+      }
       return $respuesta;
    }
 }

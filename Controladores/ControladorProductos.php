@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloProductos;
+use Modelos\ModeloProductos_Mongo;
+use Conect\Conexion;
 
 class ControladorProductos
 {
@@ -11,7 +13,11 @@ class ControladorProductos
     {
 
         $tabla = 'productos';
-        $respuesta = ModeloProductos::mdlMostrarProductos($tabla, $item, $valor, $idsucursal);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloProductos_Mongo::mdlMostrarProductos($tabla, $item, $valor, $idsucursal);
+        } else {
+            $respuesta = ModeloProductos::mdlMostrarProductos($tabla, $item, $valor, $idsucursal);
+        }
         return $respuesta;
     }
     // MOSTRAR ProductoS|
@@ -119,7 +125,11 @@ class ControladorProductos
                             "id_sucursal" => $productos['nuevaSucursal']
                         );
 
-                        $respuesta = ModeloProductos::mdlCrearProducto($tabla, $datos);
+                        if (Conexion::DB_MOTOR == 'mongodb') {
+                            $respuesta = ModeloProductos_Mongo::mdlCrearProducto($tabla, $datos);
+                        } else {
+                            $respuesta = ModeloProductos::mdlCrearProducto($tabla, $datos);
+                        }
 
                         return $respuesta;
                     } else {
@@ -232,7 +242,11 @@ class ControladorProductos
                 "id_sucursal" => $_POST['editarSucursal']
             );
 
-            $respuesta = ModeloProductos::mdlEditarProducto($tabla, $datos);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloProductos_Mongo::mdlEditarProducto($tabla, $datos);
+            } else {
+                $respuesta = ModeloProductos::mdlEditarProducto($tabla, $datos);
+            }
 
             if ($respuesta == 'ok') {
                 echo "<script>
@@ -266,7 +280,11 @@ class ControladorProductos
                 rmdir("vistas/img/productos/" . $_GET['codigo']);
             }
 
-            $respuesta = ModeloProductos::mdlEliminarProducto($tabla, $datos);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloProductos_Mongo::mdlEliminarProducto($tabla, $datos);
+            } else {
+                $respuesta = ModeloProductos::mdlEliminarProducto($tabla, $datos);
+            }
             if ($respuesta == 'ok') {
 
                 echo "<script>
@@ -324,10 +342,15 @@ class ControladorProductos
         $respuesta = ModeloProductos::mdlActivaDesactivaProducto($tabla, $datos);
         return $respuesta;
     }
+
     public static function ctrActualizarStock($detalle, $valor)
     {
         $tabla = "productos";
-        $respuesta = ModeloProductos::mdlActualizarStock($tabla, $detalle, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloProductos_Mongo::mdlActualizarStock($tabla, $detalle, $valor);
+        } else {
+            $respuesta = ModeloProductos::mdlActualizarStock($tabla, $detalle, $valor);
+        }
         return $respuesta;
     }
 
@@ -349,7 +372,11 @@ class ControladorProductos
     {
 
         $tabla = 'productos';
-        $respuesta = ModeloProductos::mdlMostrarProductosStock($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloProductos_Mongo::mdlMostrarProductos($tabla, $item, $valor, null);
+        } else {
+            $respuesta = ModeloProductos::mdlMostrarProductosStock($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 

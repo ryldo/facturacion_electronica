@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloEmpresa;
+use Modelos\ModeloEmpresa_Mongo;
+use Conect\Conexion;
 use Controladores\ControladorSucursal;
 use api\ApiFacturacion;
 
@@ -15,7 +17,11 @@ class ControladorEmpresa
     {
         $tabla = "emisor";
 
-        $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrEmisor()
@@ -23,8 +29,13 @@ class ControladorEmpresa
         $sucursal = ControladorSucursal::ctrSucursal();
         $tabla = "emisor";
         $item = 'id';
-        $valor = $sucursal['id_empresa'];
-        $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        $valor = (isset($sucursal['id_empresa'])) ? $sucursal['id_empresa'] : null;
+        
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrEmisorConexion($item, $valor)

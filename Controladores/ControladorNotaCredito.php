@@ -2,11 +2,10 @@
 
 namespace Controladores;
 
-use Modelos\ModeloNotaCredito;
-use api\GeneradorXML;
-use api\ApiFacturacion;
-use Controladores\ControladorInventarios;
 use Controladores\ControladorSucursal;
+use Modelos\ModeloNotaCredito;
+use Modelos\ModeloNotaCredito_Mongo;
+use Conect\Conexion;
 
 require_once "cantidad_en_letras.php";
 
@@ -17,15 +16,22 @@ class ControladorNotaCredito
 	public static function ctrMostrarNotaCredito($item, $valor)
 	{
 		$tabla = "nota_credito";
-		$respuesta = ModeloNotaCredito::mdlMostrarNotaCredito($tabla, $item, $valor);
+		if (Conexion::DB_MOTOR == 'mongodb') {
+			$respuesta = ModeloNotaCredito_Mongo::mdlMostrarNotaCredito($tabla, $item, $valor);
+		} else {
+			$respuesta = ModeloNotaCredito::mdlMostrarNotaCredito($tabla, $item, $valor);
+		}
 		return $respuesta;
 	}
 
 	// MOSTRAR  DETALLES NOTA DE CRÉDITO Y PRODUCTOS
 	public static function ctrDetallesNotaCreditoProductos($item, $valor)
 	{
-
-		$respuesta = ModeloNotaCredito::mdlDetallesNotaCreditoProductos($item, $valor);
+		if (Conexion::DB_MOTOR == 'mongodb') {
+			$respuesta = ModeloNotaCredito_Mongo::mdlDetallesNotaCreditoProductos($item, $valor);
+		} else {
+			$respuesta = ModeloNotaCredito::mdlDetallesNotaCreditoProductos($item, $valor);
+		}
 		return $respuesta;
 	}
 
@@ -414,23 +420,27 @@ class ControladorNotaCredito
 				$actualizarSerie = ControladorSunat::ctrActualizarCorrelativo($datos);
 				//REGISTRO EN BASE DE DATOS
 				$id_sucursal = $doc['idSucursal'];
-				$insertarVenta = ModeloNotaCredito::mdlInsertarNotaCredito($id_sucursal, $comprobante, $codigosSunat);
+				if (Conexion::DB_MOTOR == 'mongodb') {
+					$insertarVenta = ModeloNotaCredito_Mongo::mdlInsertarNotaCredito($id_sucursal, $comprobante, $codigosSunat, $detalle);
+					$notaCredito = ModeloNotaCredito_Mongo::mdlObtenerUltimaNotaCreditoId();
+					$idnc = $notaCredito['id'];
+					$itemVenta = $venta['id'];
+					$actualizarVenta = ModeloNotaCredito_Mongo::mdlActualizarVentaNC($itemVenta, $idnc);
+				} else {
+					$insertarVenta = ModeloNotaCredito::mdlInsertarNotaCredito($id_sucursal, $comprobante, $codigosSunat);
+					$notaCredito = ModeloNotaCredito::mdlObtenerUltimaNotaCreditoId();
+					$idnc = $notaCredito['id'];
+					$insertarDetalles = ModeloNotaCredito::mdlInsertarDetallesNotaCredito($idnc, $detalle);
+					$itemVenta = $venta['id'];
+					$actualizarVenta = ModeloNotaCredito::mdlActualizarVentaNC($itemVenta, $idnc);
+				}
 
-
-				$notaCredito = ModeloNotaCredito::mdlObtenerUltimaNotaCreditoId();
-
-				$idnc = $notaCredito['id'];
-
-				$insertarDetalles = ModeloNotaCredito::mdlInsertarDetallesNotaCredito($idnc, $detalle);
-				$item = $venta['id'];
-				$valor = $idnc;
-				$actualizarVenta = ModeloNotaCredito::mdlActualizarVentaNC($item, $valor);
 				//FIN DE REGISTRO EN BASE DE DATOS
 				//echo "NOTA DE CRÉDITO REGISTRADA";
 				if ($insertarVenta == 'ok') {
 					if ($doc['motivo'] == '01' || $doc['motivo'] == '02' || $doc['motivo'] == '06'  || $doc['motivo'] == '07') {
-						$valor = $venta['id'];
-						$actualizarStock = ControladorProductos::ctrActualizarStock($detalle, $valor);
+						$valorVenta = $venta['id'];
+						$actualizarStock = ControladorProductos::ctrActualizarStock($detalle, $valorVenta);
 
 						//INVENTARIO====================================================
 						$id_sucursal = $doc['idSucursal'];

@@ -3,6 +3,8 @@
 namespace Controladores;
 
 use Modelos\ModeloClientes;
+use Modelos\ModeloClientes_Mongo;
+use Conect\Conexion;
 
 class ControladorClientes
 {
@@ -12,7 +14,11 @@ class ControladorClientes
     {
 
         $tabla = "clientes";
-        $respuesta = ModeloClientes::mdlMostrarClientes($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloClientes_Mongo::mdlMostrarClientes($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloClientes::mdlMostrarClientes($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 
@@ -122,7 +128,11 @@ class ControladorClientes
             // return false;
 
             $tabla = 'clientes';
-            $respuesta = ModeloClientes::mdlCrearCliente($tabla, $datos);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloClientes_Mongo::mdlCrearCliente($tabla, $datos);
+            } else {
+                $respuesta = ModeloClientes::mdlCrearCliente($tabla, $datos);
+            }
 
 
             if ($respuesta == "ok") {
@@ -228,7 +238,11 @@ class ControladorClientes
             // return false;
 
             $tabla = 'clientes';
-            $respuesta = ModeloClientes::mdlEditarCliente($tabla, $datos);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloClientes_Mongo::mdlEditarCliente($tabla, $datos);
+            } else {
+                $respuesta = ModeloClientes::mdlEditarCliente($tabla, $datos);
+            }
 
 
             if ($respuesta == "ok") {
@@ -242,7 +256,11 @@ class ControladorClientes
     {
         if (isset($datos)) {
             $tabla = "clientes";
-            $respuesta = ModeloClientes::mdlEliminarCliente($tabla, $datos);
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloClientes_Mongo::mdlEliminarCliente($tabla, $datos);
+            } else {
+                $respuesta = ModeloClientes::mdlEliminarCliente($tabla, $datos);
+            }
             if ($respuesta == 'ok') {
                 echo "success";
             } else {
@@ -268,7 +286,11 @@ class ControladorClientes
     public static function ctrBucarCliente($valor)
     {
         $tabla = "clientes";
-        $respuesta = ModeloClientes::mdlBuscarCliente($tabla, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloClientes_Mongo::mdlBuscarCliente($tabla, $valor);
+        } else {
+            $respuesta = ModeloClientes::mdlBuscarCliente($tabla, $valor);
+        }
         return $respuesta;
     }
 
