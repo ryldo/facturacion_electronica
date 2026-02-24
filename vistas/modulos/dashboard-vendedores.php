@@ -42,6 +42,7 @@ $Vendedores = ControladorUsuarios::ctrMostrarUsuarios($item, $valor);
 
 $arrayVendedores = array();
 $arrayListaVendedores = array();
+$sumaTotalVendedores = array();
 foreach ($ventas as $key => $valVentas) {
 
     foreach ($Vendedores as $key => $valVendedores) {

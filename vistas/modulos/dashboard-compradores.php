@@ -41,6 +41,7 @@ $clientes = ControladorClientes::ctrMostrarClientes($item, $valor);
 
 $arrayClientes = array();
 $arrayListaClientes = array();
+$sumaTotalClientes = array();
 foreach ($ventas as $key => $valVentas) {
 
     foreach ($clientes as $key => $valClientes) {

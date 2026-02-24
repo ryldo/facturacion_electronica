@@ -50,8 +50,9 @@ $colores = array('#1976D2', '#82E0AA', '#64B5F6', '#f9c74f',  '#E57373',  '#43aa
           <?php
 
           for ($i = 0; $i < 5; $i++) {
-
-            echo '<li><i class="fas fa-circle" style="color:' . $colores[$i] . '"></i> ' . @$productos[$i]['descripcion'] . '</li>';
+            if (isset($productos[$i])) {
+              echo '<li><i class="fas fa-circle" style="color:' . $colores[$i] . '"></i> ' . $productos[$i]['descripcion'] . '</li>';
+            }
           }
 
           ?>
@@ -68,12 +69,14 @@ $colores = array('#1976D2', '#82E0AA', '#64B5F6', '#f9c74f',  '#E57373',  '#43aa
       <?php
 
       for ($i = 0; $i < 5; $i++) {
-
-        echo '<li>
-                 <a href="#"><i class="fas fa-circle" style="color:' . $colores[$i] . '"></i> ' . @$productos[$i]['descripcion'] . '
-                  <span class="pull-right" style="color:' . $colores[$i] . '"><i class="fa fa-angle-down"></i> ' . @$totales = ($productos[$i]['ventas']  > 0) ? ceil($productos[$i]['ventas'] * 100 / $sumaventas) . '%' : 0 . '%</span>
-                  </a>
-                  </li>';
+        if (isset($productos[$i])) {
+          $porcentaje = ($sumaventas > 0) ? ceil($productos[$i]['ventas'] * 100 / $sumaventas) : 0;
+          echo '<li>
+                   <a href="#"><i class="fas fa-circle" style="color:' . $colores[$i] . '"></i> ' . $productos[$i]['descripcion'] . '
+                    <span class="pull-right" style="color:' . $colores[$i] . '"><i class="fa fa-angle-down"></i> ' . $porcentaje . '%</span>
+                    </a>
+                    </li>';
+        }
       }
 
       ?>
@@ -97,13 +100,15 @@ $colores = array('#1976D2', '#82E0AA', '#64B5F6', '#f9c74f',  '#E57373',  '#43aa
       <?php
       if ($sumaventas > 0) {
         for ($i = 0; $i < 5; $i++) {
-
-          echo "{
-      value    : " . $productos[$i]["ventas"] . ",
-      color    : '" . $colores[$i] . "',
-      highlight: '" . $colores[$i] . "',
-      label    : 'Ventas " . ceil($productos[$i]['ventas'] * 100 / $sumaventas) . "%'
-    },";
+          if (isset($productos[$i])) {
+            $porcentaje = ceil($productos[$i]['ventas'] * 100 / $sumaventas);
+            echo "{
+        value    : " . $productos[$i]["ventas"] . ",
+        color    : '" . $colores[$i] . "',
+        highlight: '" . $colores[$i] . "',
+        label    : 'Ventas " . $porcentaje . "%'
+      },";
+          }
         }
       } else {
       ?> {

@@ -12,16 +12,18 @@ class ModeloSunat_Mongo
     {
         $db = ConexionMongo::conectar();
         $coleccion = $db->selectCollection($tabla);
-
         try {
-            $condicion = [$item => $valor];
+            $condicion = [];
+            if ($item != null) {
+                $condicion[$item] = $valor;
+            }
             if ($id_sucursal != null) {
                 $condicion['id_sucursal'] = (int)$id_sucursal;
             }
-            $cursor = $coleccion->find($condicion, ['sort' => ['id' => 1]]);
+            $cursor = $coleccion->find($condicion, ['sort' => ['serie' => 1]]);
             $resultados = [];
             foreach ($cursor as $doc) {
-                $doc['id'] = (string)$doc['_id'];
+                if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                 $resultados[] = $doc;
             }
             return $resultados;
@@ -31,11 +33,32 @@ class ModeloSunat_Mongo
         }
     }
 
+    public static function mdlMostrarSerieNotas($tabla, $item, $valor, $valor2, $id_sucursal)
+    {
+        $db = ConexionMongo::conectar();
+        $coleccion = $db->selectCollection($tabla);
+        try {
+            $condicion = [
+                '$or' => [[$item => $valor], [$item => $valor2]],
+                'id_sucursal' => (int)$id_sucursal
+            ];
+            $cursor = $coleccion->find($condicion, ['sort' => ['serie' => 1]]);
+            $resultados = [];
+            foreach ($cursor as $doc) {
+                if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
+                $resultados[] = $doc;
+            }
+            return $resultados;
+        } catch (Exception $e) {
+            error_log("Error en ModeloSunat_Mongo::mdlMostrarSerieNotas: " . $e->getMessage());
+            return [];
+        }
+    }
+
     public static function mdlMostrarCorrelativo($tabla, $item, $valor)
     {
         $db = ConexionMongo::conectar();
         $coleccion = $db->selectCollection($tabla);
-
         try {
             if ($item == "id") {
                 $condicion = ['_id' => new ObjectId($valor)];
@@ -43,10 +66,25 @@ class ModeloSunat_Mongo
                 $condicion = [$item => $valor];
             }
             $resultado = $coleccion->findOne($condicion);
-            if ($resultado) $resultado['id'] = (string)$resultado['_id'];
+            if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
             return $resultado;
         } catch (Exception $e) {
             error_log("Error en ModeloSunat_Mongo::mdlMostrarCorrelativo: " . $e->getMessage());
+            return null;
+        }
+    }
+
+    public static function mdlMostrarCorrelativoPos($tabla, $item, $valor, $id_sucursal)
+    {
+        $db = ConexionMongo::conectar();
+        $coleccion = $db->selectCollection($tabla);
+        try {
+            $condicion = [$item => $valor, 'id_sucursal' => (int)$id_sucursal];
+            $resultado = $coleccion->findOne($condicion);
+            if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
+            return $resultado;
+        } catch (Exception $e) {
+            error_log("Error en ModeloSunat_Mongo::mdlMostrarCorrelativoPos: " . $e->getMessage());
             return null;
         }
     }
@@ -55,7 +93,6 @@ class ModeloSunat_Mongo
     {
         $db = ConexionMongo::conectar();
         $coleccion = $db->selectCollection($tabla);
-
         try {
             $coleccion->updateOne(
                 ['_id' => new ObjectId($datos['id'])],
@@ -72,7 +109,6 @@ class ModeloSunat_Mongo
     {
         $db = ConexionMongo::conectar();
         $coleccion = $db->selectCollection($tabla);
-
         try {
             $coleccion->updateOne(
                 ['_id' => new ObjectId($datos['id'])],
@@ -85,29 +121,50 @@ class ModeloSunat_Mongo
         }
     }
 
-    // Método genérico para mostrar tablas paramétricas/maestras si están en Mongo
+    // Método genérico para tablas maestras (tipo_afectacion, tipo_documento, unidad, etc.)
     public static function mdlMostrarMaestra($tabla, $item, $valor)
     {
         $db = ConexionMongo::conectar();
         $coleccion = $db->selectCollection($tabla);
-
         try {
             if ($item != null) {
                 $condicion = [$item => $valor];
                 $resultado = $coleccion->findOne($condicion);
-                if ($resultado) $resultado['id'] = (string)$resultado['_id'];
+                if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
                 return $resultado;
             } else {
-                $cursor = $coleccion->find();
+                $cursor = $coleccion->find([], ['sort' => ['_id' => 1]]);
                 $resultados = [];
                 foreach ($cursor as $doc) {
-                    $doc['id'] = (string)$doc['_id'];
+                    if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                     $resultados[] = $doc;
                 }
                 return $resultados;
             }
         } catch (Exception $e) {
+            error_log("Error en ModeloSunat_Mongo::mdlMostrarMaestra[$tabla]: " . $e->getMessage());
             return null;
+        }
+    }
+
+    public static function mdlBuscarSerieCorrelativo($tabla, $valor, $tipocomp)
+    {
+        $db = ConexionMongo::conectar();
+        $coleccion = $db->selectCollection('ventas');
+        try {
+            $cursor = $coleccion->find(
+                ['serie_correlativo' => ['$regex' => $valor, '$options' => 'i']],
+                ['sort' => ['_id' => -1], 'limit' => 10]
+            );
+            $resultados = [];
+            foreach ($cursor as $doc) {
+                if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
+                $resultados[] = $doc;
+            }
+            return $resultados;
+        } catch (Exception $e) {
+            error_log("Error en ModeloSunat_Mongo::mdlBuscarSerieCorrelativo: " . $e->getMessage());
+            return [];
         }
     }
 }

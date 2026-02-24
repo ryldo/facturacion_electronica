@@ -16,21 +16,23 @@ class ModeloClientes_Mongo
         try {
             if ($item != null) {
                 if ($item == "id") {
-                    $condicion = ['_id' => new ObjectId($valor)];
+                    if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
+                        $condicion = ['_id' => new ObjectId($valor)];
+                    } else {
+                        $condicion = ['id' => $valor];
+                    }
                 } else {
                     $condicion = [$item => $valor];
                 }
 
                 $resultado = $coleccion->findOne($condicion);
-                if ($resultado) {
-                    $resultado['id'] = (string)$resultado['_id'];
-                }
+                if ($resultado && !isset($resultado['id'])) { $resultado['id'] = (string)$resultado['_id']; }
                 return $resultado;
             } else {
                 $cursor = $coleccion->find([], ['sort' => ['nombre' => 1]]);
                 $resultados = [];
                 foreach ($cursor as $doc) {
-                    $doc['id'] = (string)$doc['_id'];
+                    if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                     $resultados[] = $doc;
                 }
                 return $resultados;
@@ -132,7 +134,7 @@ class ModeloClientes_Mongo
             $cursor = $coleccion->find($filtro, ['limit' => 50]);
             $resultados = [];
             foreach ($cursor as $doc) {
-                $doc['id'] = (string)$doc['_id'];
+                if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                 $resultados[] = $doc;
             }
             return $resultados;

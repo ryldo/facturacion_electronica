@@ -171,11 +171,14 @@ class ControladorCaja
         }
         return $respuesta;
     }
-    public  function ctrListarArqueoCajas()
+    public function ctrListarArqueoCajas()
     {
-
-        $content = ModeloCaja::mdlListarArqueoCajas();
-        echo $content;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            echo "<tbody class='body-arqueo-cajas'></tbody>";
+        } else {
+            $content = ModeloCaja::mdlListarArqueoCajas();
+            echo $content;
+        }
     }
 
     public static function ctrTotalVentas($where_sql)
@@ -257,4 +260,9 @@ class ControladorCaja
     //     $respuesta = ModeloCaja::mdlActualizarVentaCierre($tabla, $datos);
     //     return $respuesta;
     // }
+
+    public static function ctrMostrarArqueoCajasDatos($offset, $per_page, $id_sucursal = null, $fechaini = null, $fechafin = null, $searchR = null)
+    {
+        return ModeloCaja_Mongo::mdlListarArqueoCajasPaginated($offset, $per_page, $id_sucursal, $fechaini, $fechafin, $searchR);
+    }
 }

@@ -35,7 +35,7 @@ class ModeloResumenDiario_Mongo
             $cursor = $coleccion->find($condicion, ['limit' => 500]);
             $resultados = [];
             foreach ($cursor as $doc) {
-                $doc['id'] = (string)$doc['_id'];
+                if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                 $resultados[] = $doc;
             }
             return $resultados;

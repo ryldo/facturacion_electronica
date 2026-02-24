@@ -19,7 +19,7 @@ class Conexion
     * 'mysql' -> Usa la base de datos relacional tradicional.
     * 'mongodb' -> Usa la base de datos documental (Tesis NoSQL).
     */
-    const DB_MOTOR = 'mysql'; 
+    const DB_MOTOR = 'mongodb'; 
 
     public static function conectar()
     {

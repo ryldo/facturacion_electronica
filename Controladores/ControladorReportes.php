@@ -87,13 +87,21 @@ class ControladorReportes
 
     public function ctrReportes()
     {
-        $resultado = ModeloReportes::mdlReportes();
-        echo $resultado;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            echo "<tbody class='body-reportes'></tbody>";
+        } else {
+            $resultado = ModeloReportes::mdlReportes();
+            echo $resultado;
+        }
     }
     public function ctrReportesCompras()
     {
-        $resultado = ModeloReportes::mdlReportesCompras();
-        echo $resultado;
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            echo "<tbody class='body-reportes-compras'></tbody>";
+        } else {
+            $resultado = ModeloReportes::mdlReportesCompras();
+            echo $resultado;
+        }
     }
     public static function ctrReporteVentasDashboard($tabla, $fechaInicial, $fechaFinal, $id_sucursal_sql)
     {
@@ -112,19 +120,25 @@ class ControladorReportes
 
     public static function ctrReporteVentasExcel($tabla, $fechaInicial, $fechaFinal)
     {
-
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            return ModeloReportes_Mongo::mdlReporteVentasExcel($fechaInicial, $fechaFinal);
+        }
         $respuesta = ModeloReportes::mdlReporteVentasExcel($tabla, $fechaInicial, $fechaFinal);
         return $respuesta;
     }
     public static function ctrReporteComprasExcel($tabla, $fechaInicial, $fechaFinal)
     {
-
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            return ModeloReportes_Mongo::mdlReporteComprasExcel($fechaInicial, $fechaFinal);
+        }
         $respuesta = ModeloReportes::mdlReporteComprasExcel($tabla, $fechaInicial, $fechaFinal);
         return $respuesta;
     }
     public static function ctrReporteVentasNcdExcel($tabla, $fechaInicial, $fechaFinal)
     {
-
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            return ModeloReportes_Mongo::mdlReporteVentasNcdExcel($tabla, $fechaInicial, $fechaFinal);
+        }
         $respuesta = ModeloReportes::mdlReporteVentasNcdExcel($tabla, $fechaInicial, $fechaFinal);
         return $respuesta;
     }
@@ -558,8 +572,11 @@ class ControladorReportes
 
     public static function ctrMostrarNCD($tabla, $item, $valor)
     {
-
-        $respuesta  = ModeloReportes::mdlMostrarNotasCD($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $coleccion = ($tabla == 'nota_credito') ? 'nota_credito' : 'nota_debito';
+            return ModeloReportes_Mongo::mdlMostrarNotasCD($coleccion, $item, $valor);
+        }
+        $respuesta = ModeloReportes::mdlMostrarNotasCD($tabla, $item, $valor);
         return $respuesta;
     }
 }

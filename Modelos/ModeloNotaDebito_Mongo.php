@@ -21,13 +21,13 @@ class ModeloNotaDebito_Mongo
                     $condicion = [$item => $valor];
                 }
                 $resultado = $coleccion->findOne($condicion);
-                if ($resultado) $resultado['id'] = (string)$resultado['_id'];
+                if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
                 return $resultado;
             } else {
                 $cursor = $coleccion->find([], ['sort' => ['_id' => -1]]);
                 $resultados = [];
                 foreach ($cursor as $doc) {
-                    $doc['id'] = (string)$doc['_id'];
+                    if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                     $resultados[] = $doc;
                 }
                 return $resultados;
@@ -108,9 +108,7 @@ class ModeloNotaDebito_Mongo
 
         try {
             $resultado = $coleccion->findOne([], ['sort' => ['_id' => -1]]);
-            if ($resultado) {
-                $resultado['id'] = (string)$resultado['_id'];
-            }
+            if ($resultado && !isset($resultado['id'])) { $resultado['id'] = (string)$resultado['_id']; }
             return $resultado;
         } catch (Exception $e) {
             error_log("Error en ModeloNotaDebito_Mongo::mdlObtenerUltimaNotaDebitoId: " . $e->getMessage());

@@ -2,6 +2,7 @@
 
 use Controladores\ControladorCaja;
 use Controladores\ControladorEmpresa;
+use Controladores\ControladorSucursal;
 use Controladores\Emisor;
 
 $item = null;
@@ -12,6 +13,7 @@ $valor = $_SESSION['id'];
 $arqueocajas = ControladorCaja::ctrMostrarArqueoCajasid($item, $valor);
 
 $emisor = ControladorEmpresa::ctrEmisor();
+$sucursal = ControladorSucursal::ctrSucursal();
 ?>
 
 <div class="content-wrapper panel-medio-principal">

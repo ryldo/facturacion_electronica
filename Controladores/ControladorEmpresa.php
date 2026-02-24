@@ -26,22 +26,44 @@ class ControladorEmpresa
     }
     public static function ctrEmisor()
     {
-        $sucursal = ControladorSucursal::ctrSucursal();
         $tabla = "emisor";
-        $item = 'id';
-        $valor = (isset($sucursal['id_empresa'])) ? $sucursal['id_empresa'] : null;
-        
+        $respuesta = null;
         if (Conexion::DB_MOTOR == 'mongodb') {
-            $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, $item, $valor);
+            // En MongoDB el emisor se busca directamente por rol 'principal'
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, 'rol', 'principal');
+            // Si no tiene rol definido, traer el primero disponible
+            if (!$respuesta) {
+                $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, null, null);
+            }
         } else {
+            $sucursal = ControladorSucursal::ctrSucursal();
+            $item = 'id';
+            $valor = (isset($sucursal['id_empresa'])) ? $sucursal['id_empresa'] : null;
             $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        }
+
+        if (!$respuesta || !is_array($respuesta)) {
+            return [
+                'id' => 0,
+                'ruc' => '',
+                'razon_social' => '',
+                'afectoigv' => 's',
+                'igv' => 18,
+                'modo' => 'beta',
+                'claveapi' => '',
+                'logo' => ''
+            ];
         }
         return $respuesta;
     }
     public static function ctrEmisorConexion($item, $valor)
     {
         $tabla = "emisor";
-        $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrActualizarEmpresa()
@@ -106,7 +128,12 @@ class ControladorEmpresa
                 'rol' => $_POST['rol_empresa'],
             );
 
-            $respuesta = ModeloEmpresa::mdlActualizarDatosEmpresa($datos);
+            $tabla = 'emisor';
+            if (Conexion::DB_MOTOR == 'mongodb') {
+                $respuesta = ModeloEmpresa_Mongo::mdlActualizarDatosEmpresa($datos);
+            } else {
+                $respuesta = ModeloEmpresa::mdlActualizarDatosEmpresa($datos);
+            }
             if ($respuesta == 'ok') {
 
                 $actualizarSucursal = ControladorSucursal::ctrEditarSucursal($datos);
@@ -133,7 +160,11 @@ class ControladorEmpresa
         $tabla = "empresa";
         $item = 'id';
         $valor = $datos['id'];
-        $respuesta = ModeloEmpresa::mdlActualizarModoProduccion($item, $valor, $datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlActualizarModoProduccion($item, $valor, $datos);
+        } else {
+            $respuesta = ModeloEmpresa::mdlActualizarModoProduccion($item, $valor, $datos);
+        }
         return $respuesta;
     }
 
@@ -142,8 +173,12 @@ class ControladorEmpresa
         $tabla = "emisor";
         $item = "id";
         $valor = $_SESSION['id_sucursal'];
-        $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
-        return $respuesta['modo'];
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarEmisor($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEmpresa::mdlMostrarEmisor($tabla, $item, $valor);
+        }
+        return $respuesta['modo'] ?? 'beta';
     }
     public static function ctrConsultarComprobante($comprobante)
     {
@@ -217,37 +252,55 @@ class ControladorEmpresa
 
     public static function ctrCambiarLogo($datos)
     {
-
-        $resultado = ModeloEmpresa::mdlCambiarLogo($datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $resultado = ModeloEmpresa_Mongo::mdlCambiarLogo($datos);
+        } else {
+            $resultado = ModeloEmpresa::mdlCambiarLogo($datos);
+        }
         return $resultado;
     }
     public static function ctrEliminarLogo($datos)
     {
-        $resultado = ModeloEmpresa::mdlCambiarLogo($datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $resultado = ModeloEmpresa_Mongo::mdlCambiarLogo($datos);
+        } else {
+            $resultado = ModeloEmpresa::mdlCambiarLogo($datos);
+        }
         return $resultado;
     }
 
     public static function ctrCambiarPlantilla($datos)
     {
-
-        $resultado = ModeloEmpresa::mdlCambiarPlantilla($datos);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $resultado = ModeloEmpresa_Mongo::mdlCambiarPlantilla($datos);
+        } else {
+            $resultado = ModeloEmpresa::mdlCambiarPlantilla($datos);
+        }
         return $resultado;
     }
 
     public static function ctrBienesServiciosSelva($item, $valor, $itembs, $valorbs)
     {
-
-        $resultado = ModeloEmpresa::mdlActualizarBienesServiciosSelva($item, $valor, $itembs, $valorbs);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $resultado = ModeloEmpresa_Mongo::mdlActualizarBienesServiciosSelva($item, $valor, $itembs, $valorbs);
+        } else {
+            $resultado = ModeloEmpresa::mdlActualizarBienesServiciosSelva($item, $valor, $itembs, $valorbs);
+        }
         return $resultado;
     }
 
     // PASAR A MODO PRODUCCIÓN EL SISTEMA
     public static function ctrProduccion()
     {
-
-        $resultado = ModeloEmpresa::mdlProduccion();
-        echo $resultado;
-        $tablas = ModeloEmpresa::mdlProduccionTablas();
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            // En MongoDB no aplica modo producción de la misma manera
+            // Se gestiona mediante el campo 'modo' en la colección emisor
+            echo 'ok';
+        } else {
+            $resultado = ModeloEmpresa::mdlProduccion();
+            echo $resultado;
+            $tablas = ModeloEmpresa::mdlProduccionTablas();
+        }
     }
 
     public $igv_uno;
@@ -263,22 +316,32 @@ class ControladorEmpresa
 
     public static function ctrCambiarSeguridad()
     {
-        $respuesta = ModeloEmpresa::mdlCambiarSeguridad();
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlCambiarSeguridad();
+        } else {
+            $respuesta = ModeloEmpresa::mdlCambiarSeguridad();
+        }
         return $respuesta;
     }
 
     public static function ctrRoles($item, $valor)
     {
-
         $tabla = 'roles';
-        $respuesta = ModeloEmpresa::mdlMostrarRoles($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarRoles($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEmpresa::mdlMostrarRoles($tabla, $item, $valor);
+        }
         return $respuesta;
     }
     public static function ctrAccesos($item, $valor)
     {
-
         $tabla = 'rol_acceso';
-        $respuesta = ModeloEmpresa::mdlMostrarAccesos($tabla, $item, $valor);
+        if (Conexion::DB_MOTOR == 'mongodb') {
+            $respuesta = ModeloEmpresa_Mongo::mdlMostrarAccesos($tabla, $item, $valor);
+        } else {
+            $respuesta = ModeloEmpresa::mdlMostrarAccesos($tabla, $item, $valor);
+        }
         return $respuesta;
     }
 }

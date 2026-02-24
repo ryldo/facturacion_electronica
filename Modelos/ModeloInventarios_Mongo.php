@@ -107,18 +107,22 @@ class ModeloInventarios_Mongo
         try {
             if ($item != null) {
                 if ($item == "id") {
-                    $condicion = ['_id' => new ObjectId($valor)];
+                    if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
+                        $condicion = ['_id' => new ObjectId($valor)];
+                    } else {
+                        $condicion = ['id' => $valor];
+                    }
                 } else {
                     $condicion = [$item => $valor];
                 }
                 $resultado = $coleccion->findOne($condicion);
-                if ($resultado) $resultado['id'] = (string)$resultado['_id'];
+                if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
                 return $resultado;
             } else {
                 $cursor = $coleccion->find([], ['sort' => ['fecha' => -1]]);
                 $resultados = [];
                 foreach ($cursor as $doc) {
-                    $doc['id'] = (string)$doc['_id'];
+                    if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                     $resultados[] = $doc;
                 }
                 return $resultados;
@@ -127,5 +131,110 @@ class ModeloInventarios_Mongo
             error_log("Error en ModeloInventarios_Mongo::mdlMostrarInventarios: " . $e->getMessage());
             return null;
         }
+    }
+
+    public static function mdlListarInventariosPaginated($offset, $per_page, $id_sucursal, $fechaini, $fechafin, $searchR)
+    {
+        $db = ConexionMongo::conectar();
+        $coleccion = $db->selectCollection('inventario');
+
+        $filtro = [];
+        if ($id_sucursal) $filtro['id_sucursal'] = (string)$id_sucursal;
+        if ($fechaini && $fechafin) {
+            $filtro['fecha'] = ['$gte' => "$fechaini 00:00:00", '$lte' => "$fechafin 23:59:59"];
+        }
+
+        $pipeline = [];
+        $pipeline[] = ['$match' => $filtro];
+        $pipeline[] = ['$lookup' => [
+            'from' => 'productos',
+            'localField' => 'id_producto',
+            'foreignField' => 'id',
+            'as' => 'producto'
+        ]];
+        $pipeline[] = ['$unwind' => '$producto'];
+        
+        if ($searchR) {
+            $pipeline[] = ['$match' => [
+                '$or' => [
+                    ['producto.descripcion' => ['$regex' => $searchR, '$options' => 'i']],
+                    ['producto.codigo' => ['$regex' => $searchR, '$options' => 'i']],
+                    ['movimiento' => ['$regex' => $searchR, '$options' => 'i']]
+                ]
+            ]];
+        }
+
+        $pipeline[] = ['$sort' => ['fecha' => -1, '_id' => -1]];
+        
+        $totalPipeline = $pipeline;
+        $totalPipeline[] = ['$count' => 'total'];
+        $totalResult = $coleccion->aggregate($totalPipeline)->toArray();
+        $total = count($totalResult) > 0 ? $totalResult[0]['total'] : 0;
+
+        $pipeline[] = ['$skip' => (int)$offset];
+        $pipeline[] = ['$limit' => (int)$per_page];
+        
+        $cursor = $coleccion->aggregate($pipeline);
+        $resultados = [];
+        foreach ($cursor as $doc) {
+            $row = (array)$doc;
+            $row['descripcion'] = $doc['producto']['descripcion'] ?? '';
+            $row['codigo'] = $doc['producto']['codigo'] ?? '';
+            $row['id'] = (string)$doc['_id'];
+            $resultados[] = $row;
+        }
+
+        return ['total' => $total, 'datos' => $resultados];
+    }
+
+    public static function mdlListarKardexPaginated($offset, $per_page, $id_sucursal, $fechaini, $fechafin, $searchR)
+    {
+        // En este sistema, Kardex es esencialmente lo mismo que Inventarios pero filtrado o formateado distinto
+        // Usamos la misma lógica base
+        $db = ConexionMongo::conectar();
+        $coleccion = $db->selectCollection('inventario');
+
+        $filtro = [];
+        if ($id_sucursal) $filtro['id_sucursal'] = (string)$id_sucursal;
+        if ($fechaini && $fechafin) {
+             $filtro['fecha'] = ['$gte' => "$fechaini 00:00:00", '$lte' => "$fechafin 23:59:59"];
+        }
+        
+        // El Kardex suele ser para un PRODUCTO específico si searchR es un ID
+        if ($searchR && is_numeric($searchR)) {
+            $filtro['id_producto'] = (string)$searchR;
+        }
+
+        $pipeline = [];
+        $pipeline[] = ['$match' => $filtro];
+        $pipeline[] = ['$lookup' => [
+            'from' => 'productos',
+            'localField' => 'id_producto',
+            'foreignField' => 'id',
+            'as' => 'producto'
+        ]];
+        $pipeline[] = ['$unwind' => '$producto'];
+
+        $pipeline[] = ['$sort' => ['fecha' => -1, '_id' => -1]];
+
+        $totalPipeline = $pipeline;
+        $totalPipeline[] = ['$count' => 'total'];
+        $totalResult = $coleccion->aggregate($totalPipeline)->toArray();
+        $total = count($totalResult) > 0 ? $totalResult[0]['total'] : 0;
+
+        $pipeline[] = ['$skip' => (int)$offset];
+        $pipeline[] = ['$limit' => (int)$per_page];
+
+        $cursor = $coleccion->aggregate($pipeline);
+        $resultados = [];
+        foreach ($cursor as $doc) {
+            $row = (array)$doc;
+            $row['descripcion'] = $doc['producto']['descripcion'] ?? '';
+            $row['codigo'] = $doc['producto']['codigo'] ?? '';
+            $row['id'] = (string)$doc['_id'];
+            $resultados[] = $row;
+        }
+
+        return ['total' => $total, 'datos' => $resultados];
     }
 }

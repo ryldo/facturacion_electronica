@@ -16,18 +16,22 @@ class ModeloCaja_Mongo
         try {
             if ($item != null) {
                 if ($item == "id") {
-                    $condicion = ['_id' => new ObjectId($valor)];
+                    if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
+                        $condicion = ['_id' => new ObjectId($valor)];
+                    } else {
+                        $condicion = ['id' => $valor];
+                    }
                 } else {
                     $condicion = [$item => $valor];
                 }
                 $resultado = $coleccion->findOne($condicion);
-                if ($resultado) $resultado['id'] = (string)$resultado['_id'];
+                if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
                 return $resultado;
             } else {
                 $cursor = $coleccion->find([], ['sort' => ['_id' => -1]]);
                 $resultados = [];
                 foreach ($cursor as $doc) {
-                    $doc['id'] = (string)$doc['_id'];
+                    if (!isset($doc['id'])) $doc['id'] = (string)$doc['_id'];
                     $resultados[] = $doc;
                 }
                 return $resultados;
@@ -47,14 +51,18 @@ class ModeloCaja_Mongo
             $condicion = ['estado' => 1];
             if ($item != null) {
                 if ($item == "id") {
-                    $condicion['_id'] = new ObjectId($valor);
+                    if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
+                        $condicion['_id'] = new ObjectId($valor);
+                    } else {
+                        $condicion['id'] = $valor;
+                    }
                 } else {
                     $condicion[$item] = $valor;
                 }
             }
             
             $resultado = $coleccion->findOne($condicion);
-            if ($resultado) $resultado['id'] = (string)$resultado['_id'];
+            if ($resultado && !isset($resultado['id'])) $resultado['id'] = (string)$resultado['_id'];
             return $resultado;
         } catch (Exception $e) {
             error_log("Error en ModeloCaja_Mongo::mdlMostrarArqueoCajas: " . $e->getMessage());
@@ -215,5 +223,67 @@ class ModeloCaja_Mongo
             error_log("Error en ModeloCaja_Mongo::mdlActualizarAtributoCierre ($coleccionName): " . $e->getMessage());
             return 'error';
         }
+    }
+
+    public static function mdlListarArqueoCajasPaginated($offset, $per_page, $id_sucursal, $fechaini, $fechafin, $searchR)
+    {
+        $db = ConexionMongo::conectar();
+        $coleccion = $db->selectCollection('arqueo_cajas');
+
+        $filtro = [];
+        // Arqueo de cajas suele estar ligado a un usuario y caja, filtrado por fecha
+        if ($fechaini && $fechafin) {
+            $filtro['fecha_apertura'] = ['$gte' => new \MongoDB\BSON\UTCDateTime(strtotime("$fechaini 00:00:00") * 1000), 
+                                         '$lte' => new \MongoDB\BSON\UTCDateTime(strtotime("$fechafin 23:59:59") * 1000)];
+        }
+
+        $pipeline = [];
+        $pipeline[] = ['$match' => $filtro];
+        $pipeline[] = ['$lookup' => [
+            'from' => 'cajas',
+            'localField' => 'id_caja',
+            'foreignField' => 'id',
+            'as' => 'caja'
+        ]];
+        $pipeline[] = ['$unwind' => [
+            'path' => '$caja',
+            'preserveNullAndEmptyArrays' => true
+        ]];
+
+        if ($searchR) {
+            $pipeline[] = ['$match' => [
+                '$or' => [
+                    ['caja.nombre' => ['$regex' => $searchR, '$options' => 'i']],
+                    ['caja.numero_caja' => ['$regex' => $searchR, '$options' => 'i']]
+                ]
+            ]];
+        }
+
+        $pipeline[] = ['$sort' => ['fecha_apertura' => -1, '_id' => -1]];
+
+        $totalPipeline = $pipeline;
+        $totalPipeline[] = ['$count' => 'total'];
+        $totalResult = $coleccion->aggregate($totalPipeline)->toArray();
+        $total = count($totalResult) > 0 ? $totalResult[0]['total'] : 0;
+
+        $pipeline[] = ['$skip' => (int)$offset];
+        $pipeline[] = ['$limit' => (int)$per_page];
+
+        $cursor = $coleccion->aggregate($pipeline);
+        $resultados = [];
+        foreach ($cursor as $doc) {
+            $row = (array)$doc;
+            $row['idarc'] = (string)$doc['_id'];
+            $row['nombre'] = $doc['caja']['nombre'] ?? 'N/A';
+            $row['numero_caja'] = $doc['caja']['numero_caja'] ?? 'N/A';
+            
+            // Convertir fechas para compatibilidad SQL
+            if (isset($doc['fecha_apertura'])) $row['fecha_apertura'] = $doc['fecha_apertura']->toDateTime()->format('Y-m-d H:i:s');
+            if (isset($doc['fecha_cierre'])) $row['fecha_cierre'] = $doc['fecha_cierre']->toDateTime()->format('Y-m-d H:i:s');
+            
+            $resultados[] = $row;
+        }
+
+        return ['total' => $total, 'datos' => $resultados];
     }
 }
