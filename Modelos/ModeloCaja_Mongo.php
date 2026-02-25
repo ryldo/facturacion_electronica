@@ -19,7 +19,7 @@ class ModeloCaja_Mongo
                     if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
                         $condicion = ['_id' => new ObjectId($valor)];
                     } else {
-                        $condicion = ['id' => $valor];
+                        $condicion = ['id' => (string)$valor];
                     }
                 } else {
                     $condicion = [$item => $valor];
@@ -54,7 +54,7 @@ class ModeloCaja_Mongo
                     if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
                         $condicion['_id'] = new ObjectId($valor);
                     } else {
-                        $condicion['id'] = $valor;
+                        $condicion['id'] = (string)$valor;
                     }
                 } else {
                     $condicion[$item] = $valor;

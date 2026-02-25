@@ -19,7 +19,7 @@ class ModeloProductos_Mongo
                     if (is_string($valor) && strlen($valor) == 24 && ctype_xdigit($valor)) {
                         $filtro['_id'] = new ObjectId($valor);
                     } else {
-                        $filtro['id'] = $valor;
+                        $filtro['id'] = (string)$valor;
                     }
                 } else {
                     $filtro[$item] = $valor;

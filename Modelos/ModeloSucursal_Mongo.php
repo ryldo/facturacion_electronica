@@ -14,10 +14,10 @@ class ModeloSucursal_Mongo
         try {
             if ($item != null) {
                 if ($item == 'id') {
-                    if (preg_match('/^[a-f\d]{24}$/i', $valor)) {
+                    if (is_string($valor) && preg_match('/^[a-f\d]{24}$/i', $valor)) {
                         $condicion = ['_id' => new ObjectId($valor)];
                     } else {
-                        $condicion = ['id' => $valor];
+                        $condicion = ['id' => (string)$valor];
                     }
                 } else {
                     $condicion = [$item => $valor];
